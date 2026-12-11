@@ -5,6 +5,7 @@ import test from 'node:test';
 const html = await readFile(new URL('../preview/index.html', import.meta.url), 'utf8');
 const app = await readFile(new URL('../preview/app.js', import.meta.url), 'utf8');
 const config = await readFile(new URL('../preview/config.js', import.meta.url), 'utf8');
+const demoData = JSON.parse(await readFile(new URL('../preview/admin-data.json', import.meta.url), 'utf8'));
 
 function ids(source, pattern) {
   return new Set(Array.from(source.matchAll(pattern), (match) => match[1]));
@@ -18,6 +19,18 @@ test('dashboard selectors resolve to markup and preview clearly labels demo data
   assert.deepEqual(missing, []);
   assert.match(html, /PREVIEW · DATA DEMO/);
   assert.match(html, /angka penjualan, pesanan, produk, dan pelanggan adalah data simulasi/);
+});
+
+test('salon treatments and appointment examples are separate from live commerce data', () => {
+  const salon = demoData.salonDemo;
+  assert.ok(salon);
+  assert.equal(salon.services.length, salon.summary.services);
+  assert.equal(salon.appointments.length, salon.summary.appointments);
+  assert.equal(salon.appointments.filter((appointment) => appointment.status === 'confirmed').length, salon.summary.confirmed);
+  assert.match(html, /href="#salon-services"/);
+  assert.match(html, /SIMULASI · BELUM LIVE/);
+  assert.match(html, /belum tersambung ke Supabase/);
+  assert.match(app, /function renderSalonDemo/);
 });
 
 test('browser config contains only a Supabase publishable key', () => {

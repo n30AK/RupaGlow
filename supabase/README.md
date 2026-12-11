@@ -31,4 +31,4 @@ If the query inserts zero rows, confirm the Auth account exists and the email ma
 
 ## Dashboard preview
 
-The sandbox UI opens in clearly labelled demo mode. Choose **Masuk live** to authenticate against Supabase Auth; `preview/config.js` contains only a public publishable key, while the summary RPC is protected by Auth and RLS. The project currently has no Auth users or store rows, so login requires bootstrapping the first admin above. The dashboard reads live data after login; create/update product and order forms are not yet enabled.
+The sandbox UI opens in clearly labelled demo mode. Choose **Masuk live** to authenticate against Supabase Auth; `preview/config.js` contains only a public publishable key, while the summary RPC is protected by Auth and RLS. The project currently has no Auth users or store rows, so login requires bootstrapping the first admin above. Commerce summaries are read live after login, while the salon treatment catalogue and appointment schedule shown in the preview remain clearly labelled demo data; service and booking tables have not been created. Product/order editing is not enabled yet.

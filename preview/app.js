@@ -98,8 +98,9 @@ function toast(message) {
   window.setTimeout(() => node.classList.remove('visible'), 2700);
 }
 
-function openDemoModal(message) {
-  $('#modal-copy').textContent = message || 'Data toko pada layar ini masih berupa simulasi. Setelah produk dan pesanan tercatat di Supabase, dashboard live akan menampilkan data tersebut.';
+function openDemoModal(message, title) {
+  $('#modal-title').textContent = title || 'Fitur ini siap disambungkan';
+  $('#modal-copy').textContent = message || 'Data dan tindakan pada layar ini adalah simulasi; perubahan belum tersimpan ke Supabase.';
   $('#demo-modal').hidden = false;
 }
 
@@ -343,6 +344,53 @@ function renderCustomers() {
   }
 }
 
+function renderSalonDemo(data) {
+  const summary = data?.summary || {};
+  $('#salon-appointments-count').textContent = Number(summary.appointments) || 0;
+  $('#salon-confirmed-count').textContent = Number(summary.confirmed) || 0;
+  $('#salon-services-count').textContent = Number(summary.services) || 0;
+
+  const serviceList = $('#salon-service-list');
+  serviceList.replaceChildren();
+  const services = data?.services || [];
+  if (services.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'inline-empty';
+    empty.textContent = 'Belum ada contoh layanan di katalog simulasi.';
+    serviceList.append(empty);
+  }
+  for (const service of services) {
+    const row = document.createElement('article');
+    row.className = 'salon-service-row';
+    row.innerHTML = `<span class="salon-service-icon tone-${escapeHtml(service.tone || 'rose')}">${escapeHtml(initials(service.name).slice(0, 1))}</span><span class="salon-service-info"><strong>${escapeHtml(service.name)}</strong><small>${escapeHtml(service.category)} · ${Number(service.durationMinutes) || 0} menit</small><small>${Number(service.bookingsThisWeek) || 0} reservasi contoh minggu ini</small></span><span class="salon-service-price"><strong>${escapeHtml(formatRupiah(service.price))}</strong><small>per sesi</small></span>`;
+    serviceList.append(row);
+  }
+
+  const appointmentList = $('#salon-appointment-list');
+  appointmentList.replaceChildren();
+  const status = {
+    confirmed: ['confirmed', 'Terkonfirmasi'],
+    in_progress: ['in-progress', 'Sedang dilayani'],
+    completed: ['completed', 'Selesai'],
+    waiting: ['waiting', 'Menunggu'],
+    cancelled: ['cancelled', 'Dibatalkan'],
+  };
+  const appointments = data?.appointments || [];
+  if (appointments.length === 0) {
+    const empty = document.createElement('p');
+    empty.className = 'inline-empty';
+    empty.textContent = 'Belum ada jadwal di agenda simulasi.';
+    appointmentList.append(empty);
+  }
+  for (const appointment of appointments) {
+    const [statusClass, label] = status[appointment.status] || status.waiting;
+    const row = document.createElement('article');
+    row.className = 'salon-appointment-row';
+    row.innerHTML = `<time class="salon-appointment-time">${escapeHtml(appointment.time)}<small>WIB</small></time><span class="salon-appointment-info"><strong>${escapeHtml(appointment.customer)}</strong><small>${escapeHtml(appointment.service)} · Terapis ${escapeHtml(appointment.staff)}</small></span><span class="salon-appointment-status status-${statusClass}"><i></i>${label}</span>`;
+    appointmentList.append(row);
+  }
+}
+
 function renderIntegration(data) {
   const lastSync = data.recentRuns?.find((run) => run.workflow === 'Sync GitHub issues to Supabase');
   $('#github-sync-time').textContent = lastSync?.result === 'success'
@@ -366,6 +414,7 @@ function renderDashboard(data) {
   renderOrders();
   renderStock();
   renderCustomers();
+  renderSalonDemo(demoData?.salonDemo);
 }
 
 function mapLiveSummary(summary) {
@@ -575,6 +624,9 @@ function bindControls() {
     document.querySelectorAll('[data-order-filter]').forEach((tab) => tab.classList.toggle('active', tab === button));
     renderOrders();
   }));
+  document.querySelectorAll('.nav-item').forEach((link) => link.addEventListener('click', () => {
+    document.querySelectorAll('.nav-item').forEach((item) => item.classList.toggle('active', item === link));
+  }));
   $('#export-button').addEventListener('click', exportOrders);
   $('#orders-export').addEventListener('click', exportOrders);
   $('#notification-button').addEventListener('click', () => toast('Tidak ada notifikasi baru.'));
@@ -606,7 +658,7 @@ function bindControls() {
       submit.textContent = 'Masuk dengan Supabase';
     }
   });
-  document.querySelectorAll('[data-demo-action]').forEach((button) => button.addEventListener('click', () => openDemoModal()));
+  document.querySelectorAll('[data-demo-action]').forEach((button) => button.addEventListener('click', () => openDemoModal(button.dataset.demoMessage, button.dataset.demoTitle)));
   $('#modal-close').addEventListener('click', closeDemoModal);
   $('#modal-ok').addEventListener('click', closeDemoModal);
   $('#demo-modal').addEventListener('click', (event) => { if (event.target === $('#demo-modal')) closeDemoModal(); });
