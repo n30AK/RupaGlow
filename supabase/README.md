@@ -1,5 +1,34 @@
 # Supabase
 
-`config.toml` links the local CLI configuration to the existing `rupaglow` project. Database schema changes live in `migrations/` and are deployed from GitHub Actions after they reach `main`.
+`config.toml` links the local CLI configuration to the existing `rupaglow` project. Migrations live in `migrations/` and are deployed from GitHub Actions after they reach `main`.
 
-`20261211062411_create_github_issues.sql` creates the private `public.github_issues` sync table. Row-level security is enabled; `anon` and `authenticated` have no table privileges. The sync job must use a server-side secret/service-role key.
+## Tables
+
+- `github_issues`: private mirror of repository issue metadata.
+- `products`: product catalogue, pricing, status, and inventory.
+- `customers`: customer contact records.
+- `orders` and `order_items`: individual order lines with stored product-name and price snapshots.
+- `store_staff`: maps Supabase Auth users to `admin`, `manager`, or `viewer` roles.
+
+No store or customer rows are seeded. Row-level security is enabled on every table. `anon` has no access; authenticated users must have a `store_staff` row. Staff can read store data; managers can insert/update managed records. The `rupaglow_admin_dashboard_summary()` RPC runs as the caller and returns aggregates under the same RLS policies; only `authenticated` and `service_role` can execute it. The service key must remain server-side.
+
+## Bootstrap the first admin
+
+1. In Supabase Dashboard → **Authentication → Users**, create the admin Auth user with an address you control. Do not put the password in the repository.
+2. In **SQL Editor**, grant that account the first admin role (replace the email with the exact account address):
+
+```sql
+insert into public.store_staff (user_id, display_name, role)
+select id, 'RupaGlow Admin', 'admin'
+from auth.users
+where lower(email) = lower('admin@example.com')
+on conflict (user_id) do update
+set display_name = excluded.display_name,
+    role = excluded.role;
+```
+
+If the query inserts zero rows, confirm the Auth account exists and the email matches. Do not expose the service-role key to the browser.
+
+## Dashboard preview
+
+The sandbox UI opens in clearly labelled demo mode. Choose **Masuk live** to authenticate against Supabase Auth; `preview/config.js` contains only a public publishable key, while the summary RPC is protected by Auth and RLS. The project currently has no Auth users or store rows, so login requires bootstrapping the first admin above. The dashboard reads live data after login; create/update product and order forms are not yet enabled.

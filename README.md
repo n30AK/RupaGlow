@@ -5,7 +5,7 @@ Repo ini menyiapkan dua alur otomatis antara GitHub dan project Supabase `rupagl
 1. **Issue GitHub → Supabase** — issue dibuat, diubah, diberi label/assignee/milestone, ditutup, dibuka kembali, atau dihapus akan disinkronkan ke `public.github_issues`. Ada backfill harian dan pemicu manual untuk mengisi ulang issue yang sudah ada.
 2. **Migration GitHub → Supabase** — migration SQL yang masuk ke branch `main` diterapkan oleh GitHub Actions ke project Supabase.
 
-Repo awal belum berisi aplikasi atau spesifikasi fitur RupaGlow; integrasi ini sengaja hanya menyimpan metadata issue GitHub dan tidak mengasumsikan model bisnis aplikasi.
+Supabase kini juga memiliki skema dasar toko kecantikan (`products`, `customers`, `orders`, `order_items`, dan `store_staff`) dengan RLS. Belum ada data produk, pelanggan, pesanan, atau akun admin yang dibuat. Ikuti bootstrap admin di [`supabase/README.md`](supabase/README.md) sebelum menghubungkan operasi toko nyata.
 
 ## Setup satu kali di GitHub
 
@@ -26,6 +26,16 @@ Data yang disimpan: repository, nomor, judul, body, status, URL, author, assigne
 ### Menerapkan migration
 
 Workflow `Deploy Supabase migrations` hanya berjalan dari `main` (atau manual dispatch dari `main`) ketika `supabase/migrations/` berubah. Pekerjaan pada branch aktif harus di-merge ke `main` sebelum workflow production menjalankan `supabase db push`.
+
+## Dashboard admin
+
+Dashboard sandbox dibuka dengan data demo agar tampilannya bisa dilihat tanpa akun. Tombol **Masuk live** mengautentikasi lewat Supabase Auth dan membaca ringkasan toko dengan publishable key + RLS; tidak ada service-role key di browser. Buat akun Supabase Auth dan tambahkan role di `store_staff` mengikuti [`supabase/README.md`](supabase/README.md) untuk mengaktifkan data live.
+
+```sh
+npm run preview
+```
+
+Buka `http://localhost:4173`. Status GitHub Actions tetap ditampilkan dari snapshot `preview/status.json`; data toko live dibaca dari RPC `rupaglow_admin_dashboard_summary` setelah login.
 
 ## Validasi lokal
 

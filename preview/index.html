@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f5" />
+    <meta name="description" content="Dashboard admin RupaGlow untuk mengelola toko kecantikan." />
+    <title>RupaGlow · Admin Dashboard</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/config.js"></script>
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi admin">
+        <a class="brand" href="#overview" aria-label="RupaGlow Admin">
+          <span class="brand-mark">rg</span>
+          <span class="brand-text"><strong>RupaGlow</strong><small>ADMIN CONSOLE</small></span>
+        </a>
+
+        <div class="sidebar-caption">MENU UTAMA</div>
+        <nav class="nav-list">
+          <a class="nav-item active" href="#overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.8"/><rect x="14" y="3" width="7" height="7" rx="1.8"/><rect x="3" y="14" width="7" height="7" rx="1.8"/><rect x="14" y="14" width="7" height="7" rx="1.8"/></svg><span>Ringkasan</span></a>
+          <a class="nav-item" href="#orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM8 3v4m8-4v4M4 10h16"/><path d="m8 15 2.2 2.2L16 12"/></svg><span>Pesanan</span><b class="nav-badge" id="pending-count">—</b></a>
+          <a class="nav-item" href="#products"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10l1 4H6l1-4ZM5 7h14l1 14H4L5 7Z"/><path d="M9 11h6"/></svg><span>Produk</span></a>
+          <a class="nav-item" href="#inventory"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 7 9-4 9 4-9 4-9-4Z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/><path d="m7.5 5 9 4"/></svg><span>Inventori</span><span class="nav-ping" id="stock-alert-count">—</span></a>
+          <a class="nav-item" href="#customers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Pelanggan</span></a>
+          <a class="nav-item" href="#reports"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h17"/><path d="m7 15 4-4 3 2 5-7"/><path d="M16 6h3v3"/></svg><span>Laporan</span></a>
+        </nav>
+
+        <div class="sidebar-caption sidebar-caption-lower">SISTEM</div>
+        <nav class="nav-list nav-list-lower">
+          <a class="nav-item" href="#integrations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.1 0l3-3A5 5 0 0 0 13 2.9l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.1 0l-3 3A5 5 0 0 0 11 21.1l1.7-1.7"/></svg><span>Integrasi</span></a>
+          <a class="nav-item" href="#settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.7a8 8 0 0 1-1.8 1.1l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.8-1.1l-1.7.7-1.4-2.4L7.1 15a8 8 0 0 1 0-2l-1.4-1.1 1.4-2.4 1.7.7a8 8 0 0 1 1.8-1.1l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.8 1.1l1.7-.7 1.4 2.4-1.4 1.1a8 8 0 0 1-.1 2Z"/></svg><span>Pengaturan</span></a>
+        </nav>
+
+        <div class="sidebar-spacer"></div>
+        <div class="store-status"><span class="online-pulse"></span><span><strong>Integrasi aktif</strong><small>GitHub + Supabase</small></span><span class="status-menu">···</span></div>
+        <div class="profile-row"><div class="profile-avatar">RG</div><div class="profile-copy"><strong id="sidebar-user-name">Preview admin</strong><small id="sidebar-user-role">Mode demo</small></div><svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+      </aside>
+
+      <main class="main-content" id="overview">
+        <header class="topbar">
+          <div class="breadcrumb"><span>RupaGlow Store</span><span class="breadcrumb-divider">/</span><strong>Admin</strong></div>
+          <div class="topbar-right">
+            <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="global-search" type="search" placeholder="Cari pesanan atau produk..." autocomplete="off" aria-label="Cari pesanan atau produk" /><kbd>⌘ K</kbd></label>
+            <button class="icon-button notification-button" id="notification-button" type="button" aria-label="Notifikasi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><i></i></button>
+            <button class="auth-button" id="auth-button" type="button">Masuk live</button>
+            <div class="topbar-divider"></div>
+            <div class="topbar-profile"><div class="profile-avatar profile-avatar-small">RG</div><span><strong id="account-name">Demo admin</strong><small id="account-role">Data simulasi</small></span><svg class="profile-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></div>
+          </div>
+        </header>
+
+        <div class="page-wrap">
+          <section class="page-heading">
+            <div><div class="eyebrow" id="today-label">RINGKASAN TOKO</div><h1>Selamat datang, <span id="greeting-name">Admin</span> <span class="wave">✦</span></h1><p>Berikut yang terjadi di toko RupaGlow hari ini.</p></div>
+            <div class="heading-actions"><span class="demo-badge" id="mode-badge"><span></span> PREVIEW · DATA DEMO</span><label class="range-select"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><select id="range-select" aria-label="Rentang laporan"><option value="7d">7 hari terakhir</option><option value="30d">30 hari terakhir</option><option value="90d">90 hari terakhir</option></select></label><button class="button button-dark" id="export-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 17v4h14v-4"/></svg> Ekspor laporan</button></div>
+          </section>
+
+          <aside class="demo-notice" id="demo-notice"><span class="notice-icon">i</span><p><strong>Mode preview:</strong> angka penjualan, pesanan, produk, dan pelanggan adalah data simulasi. Masuk dengan akun admin untuk membaca data Supabase yang dilindungi RLS.</p><button class="notice-login" id="login-open" type="button">Masuk admin</button><button id="dismiss-notice" type="button" aria-label="Tutup pemberitahuan">×</button></aside>
+
+          <section class="metric-grid" aria-label="Ringkasan metrik toko">
+            <article class="metric-card metric-sales"><div class="metric-heading"><span>Total penjualan</span><span class="metric-symbol symbol-sales"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span></div><div class="metric-value" id="sales-metric">—</div><div class="metric-foot"><span class="trend-up" id="sales-trend">—</span><span id="sales-trend-label">vs periode sebelumnya</span></div><span class="metric-decoration deco-rose"></span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Pesanan</span><span class="metric-symbol symbol-orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14l1 14H4L5 7Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span></div><div class="metric-value" id="orders-metric">—</div><div class="metric-foot"><span class="trend-up" id="orders-trend">—</span><span id="orders-trend-label">vs periode sebelumnya</span></div><span class="metric-decoration deco-lilac"></span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Rata-rata pesanan</span><span class="metric-symbol symbol-aov"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5m0 14h16"/><path d="m7 15 3-4 3 2 5-7"/></svg></span></div><div class="metric-value" id="aov-metric">—</div><div class="metric-foot"><span class="foot-neutral">Nilai rata-rata per transaksi</span></div><span class="metric-decoration deco-green"></span></article>
+            <article class="metric-card"><div class="metric-heading"><span>Pelanggan</span><span class="metric-symbol symbol-customers"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm13 10v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span></div><div class="metric-value" id="customers-metric">—</div><div class="metric-foot"><span class="trend-up" id="customers-trend">—</span><span id="customers-trend-label">pelanggan baru</span></div><span class="metric-decoration deco-gold"></span></article>
+          </section>
+
+          <div class="dashboard-grid dashboard-grid-top">
+            <section class="card sales-card" id="reports">
+              <div class="card-header"><div><div class="card-overline">PERFORMA</div><h2>Penjualan toko</h2><p id="chart-range-label">Ringkasan pendapatan dari waktu ke waktu</p></div><div class="chart-summary"><div class="chart-total" id="chart-total">—</div><div class="chart-growth" id="chart-growth">—</div></div></div>
+              <div class="chart-legend"><span><i class="legend-dot legend-current"></i> Periode ini</span><span><i class="legend-dot legend-previous"></i> Periode lalu</span></div>
+              <div class="chart-container" id="sales-chart" aria-label="Grafik penjualan"></div>
+            </section>
+
+            <section class="card products-card" id="products">
+              <div class="card-header"><div><div class="card-overline">KATALOG</div><h2>Produk terlaris</h2><p>Produk dengan performa terbaik</p></div><a class="small-link" href="#inventory">Lihat semua <span>↗</span></a></div>
+              <div class="product-list" id="product-list"></div>
+            </section>
+          </div>
+
+          <div class="dashboard-grid dashboard-grid-bottom">
+            <section class="card orders-card" id="orders">
+              <div class="card-header orders-header"><div><div class="card-overline">TRANSAKSI</div><h2>Pesanan terbaru</h2><p>Kelola pesanan pelanggan dari satu tempat</p></div><button class="button button-outline" id="orders-export" type="button">Unduh CSV</button></div>
+              <div class="table-toolbar"><div class="filter-tabs" role="group" aria-label="Filter pesanan"><button class="filter-tab active" data-order-filter="all" type="button">Semua <b id="all-orders-count">0</b></button><button class="filter-tab" data-order-filter="processing" type="button">Diproses</button><button class="filter-tab" data-order-filter="shipped" type="button">Dikirim</button><button class="filter-tab" data-order-filter="completed" type="button">Selesai</button></div><a href="#orders" class="small-link">Lihat semua <span>↗</span></a></div>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>ORDER ID</th><th>PELANGGAN</th><th>TANGGAL</th><th>TOTAL</th><th>STATUS</th><th></th></tr></thead><tbody id="orders-body"></tbody></table></div>
+              <div class="table-empty" id="orders-empty" hidden>Tidak ada pesanan yang cocok dengan pencarian.</div>
+            </section>
+
+            <div class="side-stack">
+              <section class="card stock-card" id="inventory">
+                <div class="card-header"><div><div class="card-overline">INVENTORI</div><h2>Stok menipis</h2></div><span class="alert-count" id="stock-alert-label">—</span></div>
+                <div class="stock-list" id="stock-list"></div>
+                <button class="subtle-action" id="stock-button" type="button">Kelola inventori <span>→</span></button>
+              </section>
+              <section class="card integrations-card" id="integrations">
+                <div class="card-header"><div><div class="card-overline">KONEKSI SISTEM</div><h2>Integrasi</h2></div><span class="connected-label"><i></i> Terhubung</span></div>
+                <div class="integration-line"><span class="integration-logo github-logo">GH</span><span><strong>GitHub Actions</strong><small id="github-sync-time">Memuat status...</small></span><b class="integration-check">✓</b></div>
+                <div class="integration-line"><span class="integration-logo supa-logo">S</span><span><strong>Supabase</strong><small id="supabase-status">Memuat status...</small></span><b class="integration-check">✓</b></div>
+                <a class="integration-link" href="https://github.com/n30AK/RupaGlow/actions" target="_blank" rel="noreferrer">Buka log integrasi <span>↗</span></a>
+              </section>
+            </div>
+          </div>
+
+          <section class="card customers-card" id="customers">
+            <div class="card-header"><div><div class="card-overline">KOMUNITAS</div><h2>Pelanggan teratas</h2><p>Pelanggan dengan pembelian tertinggi pada periode ini</p></div><a href="#customers" class="small-link">Lihat pelanggan <span>↗</span></a></div>
+            <div class="customer-grid" id="customer-list"></div>
+          </section>
+
+          <section class="card settings-card" id="settings">
+            <div class="card-header"><div><div class="card-overline">KONFIGURASI</div><h2>Pengaturan toko</h2><p>Ringkasan konfigurasi workspace admin</p></div><button class="button button-outline" type="button" data-demo-action>Kelola pengaturan</button></div>
+            <div class="settings-grid"><div><small>Nama workspace</small><strong>RupaGlow Store</strong></div><div><small>Mata uang</small><strong>IDR · Rupiah</strong></div><div><small>Integrasi</small><strong>GitHub Actions + Supabase</strong></div><div><small>Mode dashboard</small><strong id="settings-mode-label"><i class="settings-dot"></i> Preview demo</strong></div></div>
+          </section>
+
+          <footer class="page-footer"><span>© 2026 RupaGlow Admin · Preview interface</span><span>Terakhir diperbarui <strong id="last-updated">—</strong></span></footer>
+        </div>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="modal-backdrop" id="login-modal" hidden><section class="demo-modal login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title"><button class="modal-close" id="login-close" type="button" aria-label="Tutup">×</button><span class="modal-icon">RG</span><p class="card-overline">AKSES ADMIN</p><h2 id="login-title">Masuk ke data toko</h2><p class="login-intro">Gunakan akun Supabase Auth yang sudah diberi akses pada `store_staff`.</p><form id="login-form"><label for="login-email">Email admin</label><input id="login-email" name="email" type="email" autocomplete="username" required placeholder="nama@domain.com" /><label for="login-password">Password</label><input id="login-password" name="password" type="password" autocomplete="current-password" required placeholder="Password akun Supabase" /><p class="login-error" id="login-error" role="alert" hidden></p><button class="button button-dark login-submit" id="login-submit" type="submit">Masuk dengan Supabase</button></form><p class="login-footnote">Kredensial dikirim langsung ke Supabase Auth. Preview tidak menyimpan password.</p></section></div>
+    <div class="modal-backdrop" id="demo-modal" hidden><section class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><button class="modal-close" id="modal-close" type="button" aria-label="Tutup">×</button><span class="modal-icon">✦</span><p class="card-overline">PREVIEW ADMIN</p><h2 id="modal-title">Fitur ini siap disambungkan</h2><p id="modal-copy">Data toko pada layar ini masih berupa simulasi. Setelah tabel produk dan pesanan tersedia di Supabase, formulir admin bisa dihubungkan ke data asli.</p><button class="button button-dark" id="modal-ok" type="button">Mengerti</button></section></div>
+  </body>
+</html>
