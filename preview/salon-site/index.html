@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f5f0" />
+    <meta name="description" content="Jelajahi layanan perawatan, coba simulasi pilihan, dan lihat contoh alur reservasi RupaGlow Studio." />
+    <meta property="og:title" content="RupaGlow Studio · Ritual perawatan personal" />
+    <meta property="og:description" content="Website salon mandiri dengan katalog layanan, simulasi perawatan, dan contoh reservasi online." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="./images/studio-hero.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>RupaGlow Studio · Perawatan & Reservasi</title>
+    <link rel="preload" as="image" href="./images/studio-hero.jpg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" type="module"></script>
+  </head>
+  <body>
+    <div class="demo-ribbon"><span><i></i> CONTOH WEBSITE SALON MANDIRI</span><span>Isi situs dan reservasi masih simulasi</span></div>
+    <header class="site-header" id="beranda">
+      <div class="site-shell header-inner">
+        <a class="brand" href="#beranda" aria-label="RupaGlow Studio, beranda">
+          <span class="brand-mark">rg</span>
+          <span class="brand-copy"><strong id="brand-name">RupaGlow Studio</strong><small id="brand-descriptor">BEAUTY & CARE STUDIO</small></span>
+        </a>
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation" aria-label="Buka menu">☰</button>
+        <nav class="site-nav" id="site-navigation" aria-label="Navigasi website salon">
+          <a href="#layanan">Layanan</a>
+          <a href="#simulasi">Coba simulasi</a>
+          <a href="#tentang">Tentang</a>
+          <a class="nav-booking" href="#reservasi">Reservasi <span>↗</span></a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero site-shell">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> WEBSITE SALON · DEMO TENANT</p>
+          <h1 id="hero-title">Waktunya merawat diri dengan caramu.</h1>
+          <p class="hero-description" id="hero-copy">Temukan layanan yang ingin kamu coba, lihat gambaran sesinya, lalu pilih jadwal dengan lebih nyaman.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#reservasi">Pilih jadwal <span>↗</span></a>
+            <a class="button button-quiet" href="#simulasi"><span class="play-mark">▶</span> Coba simulasi perawatan</a>
+          </div>
+          <div class="hero-perks"><span><i>✓</i> Layanan dan harga transparan</span><span><i>✓</i> Pilih waktu dan terapis</span></div>
+        </div>
+        <div class="hero-image-wrap">
+          <img class="hero-image" src="./images/studio-hero.jpg" alt="Contoh ruang perawatan salon yang tenang dan terang" />
+          <div class="image-wash"></div>
+          <div class="hero-floating-card"><span class="floating-kicker">RITUAL PILIHAN</span><strong>Waktu untuk jeda.</strong><small>Jadwal perawatan · contoh</small><span class="floating-spark">✦</span></div>
+          <div class="hero-image-note"><span class="image-note-dot"></span> Ruang perawatan · visual contoh</div>
+        </div>
+      </section>
+
+      <section class="value-strip" aria-label="Fitur website salon">
+        <div class="site-shell value-grid">
+          <div><span class="value-number">01</span><span><strong>Kenali layanan</strong><small>Durasi dan harga ditampilkan</small></span></div>
+          <div><span class="value-number">02</span><span><strong>Coba simulasi</strong><small>Lihat gambaran sesi pilihanmu</small></span></div>
+          <div><span class="value-number">03</span><span><strong>Pilih jadwal</strong><small>Alur reservasi publik yang ringkas</small></span></div>
+        </div>
+      </section>
+
+      <section class="section site-shell services-section" id="layanan">
+        <div class="section-heading">
+          <div><p class="eyebrow">MENU LAYANAN · DATA CONTOH</p><h2>Ritual untuk setiap suasana.</h2></div>
+          <p>Jelajahi katalog perawatan. Setiap salon dapat mengatur nama, layanan, durasi, harga, dan visualnya sendiri.</p>
+        </div>
+        <div class="service-grid" id="service-grid" aria-live="polite"></div>
+        <p class="section-footnote">Nama layanan, durasi, dan harga di halaman contoh ini bukan penawaran aktual.</p>
+      </section>
+
+      <section class="simulator-section" id="simulasi">
+        <div class="site-shell simulator-layout">
+          <div class="simulator-intro">
+            <p class="eyebrow"><span class="eyebrow-line"></span> RITUAL FINDER · SIMULASI</p>
+            <h2>Belum tahu mau pilih yang mana?</h2>
+            <p>Pilih suasana atau fokus yang kamu inginkan. Website akan menampilkan contoh layanan dan gambaran alurnya—bukan diagnosis atau saran medis.</p>
+            <div class="simulator-foot"><span class="simulator-icon">✳</span><span><strong>Pilihan tetap di tanganmu</strong><small>Konsultasikan kenyamanan dan preferensi langsung dengan terapis salon.</small></span></div>
+          </div>
+          <div class="simulator-card">
+            <div class="finder-choices"><span class="field-label">Apa yang ingin kamu rasakan?</span><div class="choice-list" id="finder-choices"></div></div>
+            <div class="match-result" id="match-result" aria-live="polite">
+              <div class="match-topline"><span class="match-pill"><i></i> SIMULASI PILIHAN</span><span class="match-number" id="match-number">01 / 03</span></div>
+              <div class="match-content"><div class="match-illustration"><span class="illustration-orbit orbit-one"></span><span class="illustration-orbit orbit-two"></span><span class="illustration-face">✦</span><span class="illustration-leaf">⌁</span></div><div class="match-copy"><small id="match-focus">PILIHAN UNTUKMU</small><h3 id="match-name">Facial Glow Renewal</h3><p id="match-description">Rangkaian pembersihan, masker, dan finishing yang dapat disesuaikan saat konsultasi.</p><div class="match-meta"><span id="match-duration">75 menit</span><span id="match-price">Rp 385.000</span></div></div></div>
+              <div class="session-preview"><div class="session-heading"><strong>Gambaran sesi</strong><small>Contoh alur · dapat berbeda tiap salon</small></div><ol id="match-steps"></ol></div>
+              <a class="button button-primary match-booking" id="match-booking" href="#reservasi">Pilih layanan ini <span>↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section how-section site-shell" id="tentang">
+        <div class="how-heading"><p class="eyebrow">DIBUAT UNTUK SALON INDIVIDUAL</p><h2>Satu salon, satu website milik sendiri.</h2><p>Bukan direktori bersama. Website ini menjadi etalase digital khusus untuk brand, layanan, dan jadwal salon yang berlangganan.</p></div>
+        <div class="how-cards">
+          <article><span>✳</span><h3>Identitas salon</h3><p>Nama, logo, warna, cerita, dan galeri dapat disesuaikan untuk tiap salon.</p></article>
+          <article><span>⌁</span><h3>Pengalaman perawatan</h3><p>Pengunjung mengenal layanan dan mencoba simulasi tanpa masuk ke ruang admin.</p></article>
+          <article><span>↗</span><h3>Reservasi langsung</h3><p>Alur publik dapat dihubungkan ke jadwal dan konfirmasi salon, bukan ke marketplace umum.</p></article>
+        </div>
+      </section>
+
+      <section class="booking-section" id="reservasi">
+        <div class="site-shell booking-layout">
+          <div class="booking-intro"><p class="eyebrow">PILIH WAKTUMU</p><h2>Mulai dari satu reservasi.</h2><p>Pilih layanan, tanggal, dan waktu yang kamu inginkan. Pada demo ini, formulir hanya menampilkan pratinjau—belum mengirim reservasi ke salon.</p><div class="booking-detail"><span class="detail-icon">⌖</span><span><strong id="location-label">Lokasi salon bisa diatur pemilik studio</strong><small id="business-hours">Jam operasional dapat disesuaikan</small></span></div><div class="booking-detail"><span class="detail-icon">♡</span><span><strong>Perlu konsultasi?</strong><small>Hubungi salon setelah kontak resminya diatur.</small></span></div></div>
+          <div class="booking-card">
+            <div class="booking-card-heading"><div><span class="eyebrow">RESERVASI ONLINE · DEMO</span><h3>Atur kunjunganmu</h3></div><span class="booking-step">LANGKAH 1 / 1</span></div>
+            <form id="booking-form">
+              <label for="booking-service">Pilih layanan</label><select id="booking-service" name="service" required></select>
+              <div class="field-row"><div><label for="booking-date">Tanggal pilihan</label><input id="booking-date" name="date" type="date" required /></div><div><label for="booking-time">Waktu pilihan</label><select id="booking-time" name="time" required></select></div></div>
+              <label for="booking-therapist">Preferensi terapis <span class="optional-label">opsional</span></label><select id="booking-therapist" name="therapist"></select>
+              <div class="field-row"><div><label for="booking-name">Nama</label><input id="booking-name" name="name" type="text" autocomplete="name" required placeholder="Nama kamu" /></div><div><label for="booking-phone">Nomor WhatsApp</label><input id="booking-phone" name="phone" type="tel" autocomplete="tel" required placeholder="08xx xxxx xxxx" /></div></div>
+              <label class="consent-row"><input id="demo-consent" type="checkbox" required /><span>Saya paham ini simulasi dan belum menjadi reservasi terkonfirmasi.</span></label>
+              <button class="button button-primary booking-submit" type="submit">Simulasikan reservasi <span>↗</span></button>
+              <p class="privacy-note">Data yang diisi di demo ini tidak dikirim atau disimpan. Slot waktu hanya contoh, bukan ketersediaan aktual.</p>
+            </form>
+            <div class="booking-result" id="booking-result" role="status" aria-live="polite" hidden><span class="result-check">✓</span><div><strong>Pratinjau reservasi siap</strong><p id="booking-result-copy"></p><small>Ini belum dikirim ke salon. Hubungkan website dengan sistem reservasi untuk menerima booking nyata.</small></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq-section site-shell" id="faq">
+        <div><p class="eyebrow">INFORMASI</p><h2>Yang perlu kamu tahu.</h2></div>
+        <div class="faq-list">
+          <details><summary>Apakah reservasi di halaman ini sudah masuk ke salon?</summary><p>Belum. Ini preview produk. Formulir hanya menampilkan pratinjau lokal dan tidak mengirim atau menyimpan data.</p></details>
+          <details><summary>Apakah simulasi memberi diagnosis kondisi kulit?</summary><p>Tidak. Simulasi hanya membantu menjelajahi contoh layanan. Pilihan perawatan dan kenyamanan sebaiknya dibicarakan dengan terapis salon.</p></details>
+          <details><summary>Apakah setiap salon memakai website yang sama?</summary><p>Rangka dan sistemnya dapat dipakai ulang, tetapi setiap salon memperoleh website publik, identitas, domain, katalog, dan konfigurasi reservasi sendiri—bukan halaman direktori bersama.</p></details>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-shell footer-main"><a class="brand footer-brand" href="#beranda"><span class="brand-mark">rg</span><span class="brand-copy"><strong id="footer-brand-name">RupaGlow Studio</strong><small>WEBSITE SALON MANDIRI · DEMO</small></span></a><p id="footer-tagline">Ritual perawatan yang terasa personal.</p><a class="footer-booking" href="#reservasi">Buat pratinjau reservasi <span>↗</span></a></div>
+      <div class="site-shell footer-bottom"><span>© <span id="current-year">2026</span> <span id="footer-brand-copy">RupaGlow Studio</span> · Contoh situs salon individual</span><span>Website publik · Tidak ada akses dashboard admin di sini</span></div>
+    </footer>
+    <div class="public-toast" id="public-toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

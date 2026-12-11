@@ -4,14 +4,19 @@ import { createServer } from 'node:http';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const root = resolve(fileURLToPath(new URL('../preview', import.meta.url)));
+const defaultRoot = fileURLToPath(new URL('../preview', import.meta.url));
+const root = resolve(process.env.PREVIEW_ROOT || defaultRoot);
 const port = Number(process.env.PORT || 4173);
 const contentTypes = {
   '.css': 'text/css; charset=utf-8',
   '.html': 'text/html; charset=utf-8',
+  '.jpeg': 'image/jpeg',
+  '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.png': 'image/png',
   '.svg': 'image/svg+xml',
+  '.webp': 'image/webp',
 };
 
 const server = createServer(async (request, response) => {
@@ -22,15 +27,32 @@ const server = createServer(async (request, response) => {
   }
 
   let pathname;
+  let encodedPathname;
+  let search;
   try {
-    pathname = decodeURIComponent(new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`).pathname);
+    const requestUrl = new URL(request.url || '/', `http://${request.headers.host || 'localhost'}`);
+    pathname = decodeURIComponent(requestUrl.pathname);
+    encodedPathname = requestUrl.pathname;
+    search = requestUrl.search;
   } catch {
     response.writeHead(400);
     response.end('Bad request');
     return;
   }
 
+  const requestedPath = resolve(root, `.${pathname}`);
+  if (requestedPath !== root && !requestedPath.startsWith(`${root}${sep}`)) {
+    response.writeHead(403);
+    response.end('Forbidden');
+    return;
+  }
+  if (pathname !== '/' && !pathname.endsWith('/') && !extname(pathname)) {
+    response.writeHead(308, { Location: `${encodedPathname}/${search}` });
+    response.end();
+    return;
+  }
   if (pathname === '/') pathname = '/index.html';
+  else if (pathname.endsWith('/')) pathname = `${pathname}index.html`;
   const filePath = resolve(root, `.${pathname}`);
   if (filePath !== root && !filePath.startsWith(`${root}${sep}`)) {
     response.writeHead(403);

@@ -35,7 +35,19 @@ Dashboard sandbox dibuka dengan data demo agar tampilannya bisa dilihat tanpa ak
 npm run preview
 ```
 
-Buka `http://localhost:4173`. Status GitHub Actions tetap ditampilkan dari snapshot `preview/status.json`; data toko live dibaca dari RPC `rupaglow_admin_dashboard_summary` setelah login. Ada juga panel katalog perawatan dan jadwal reservasi salon yang responsif untuk desktop maupun ponsel. Panel layanan ini berisi data simulasi yang ditandai jelas dan belum terhubung ke Supabase.
+Buka `http://localhost:4173` untuk dashboard admin. Status GitHub Actions tetap ditampilkan dari snapshot `preview/status.json`; data toko live dibaca dari RPC `rupaglow_admin_dashboard_summary` setelah login. Panel katalog perawatan dan jadwal reservasi di dashboard masih simulasi.
+
+### Website publik salon (demo)
+
+Buka `/salon-site/` pada preview dashboard untuk situs pelanggan yang berdiri sendiri—tanpa tombol login/admin dan tanpa direktori salon bersama. Situs dapat dijalankan sebagai preview terpisah di port 4174:
+
+```sh
+PORT=4174 PREVIEW_ROOT=preview/salon-site npm run preview
+```
+
+`preview/salon-site/site-config.json` menunjukkan identitas, tema, katalog, dan pilihan simulasi milik satu contoh tenant. Pengunjung dapat menjelajahi layanan, mencoba *Ritual Finder*, memilih contoh tanggal/waktu/terapis, lalu melihat pratinjau reservasi. Formulir demo tidak mengirim atau menyimpan data dan bukan booking yang terkonfirmasi.
+
+Untuk produksi, setiap pelanggan salon memerlukan konfigurasi/brand dan domain atau subdomain sendiri, serta backend reservasi yang memisahkan data tenant. Itu belum diaktifkan oleh demo ini.
 
 ## Validasi lokal
 
