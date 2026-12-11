@@ -1,0 +1,63 @@
+{
+  "currency": "IDR",
+  "metrics": {
+    "sales": "Rp 18.420.000",
+    "salesTrend": "+12,8%",
+    "orders": "248",
+    "ordersTrend": "+8,2%",
+    "averageOrderValue": "Rp 74.274",
+    "customers": "1.284",
+    "newCustomersTrend": "+5,4%"
+  },
+  "salesRanges": {
+    "7d": {
+      "label": "7 hari terakhir",
+      "total": "Rp 18,4 jt",
+      "growth": "+12,8%",
+      "labels": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      "current": [2.2, 3.4, 2.8, 4.5, 3.8, 5.6, 4.9],
+      "previous": [1.7, 2.5, 2.1, 3.3, 3.0, 4.0, 3.7]
+    },
+    "30d": {
+      "label": "30 hari terakhir",
+      "total": "Rp 72,8 jt",
+      "growth": "+9,6%",
+      "labels": ["1–5", "6–10", "11–15", "16–20", "21–25", "26–30"],
+      "current": [8.5, 10.2, 9.8, 12.6, 14.2, 17.5],
+      "previous": [7.6, 8.2, 9.3, 10.5, 12.7, 14.1]
+    },
+    "90d": {
+      "label": "90 hari terakhir",
+      "total": "Rp 214,6 jt",
+      "growth": "+16,2%",
+      "labels": ["Sep I", "Sep II", "Okt I", "Okt II", "Nov I", "Nov II", "Des I"],
+      "current": [18.1, 22.4, 24.0, 28.6, 31.5, 36.2, 42.8],
+      "previous": [15.4, 18.7, 19.2, 23.1, 25.3, 29.7, 35.1]
+    }
+  },
+  "products": [
+    { "name": "Dewdrop Hydrating Serum", "category": "Serum wajah", "sold": 142, "revenue": "Rp 11.360.000", "stock": 28, "tone": "rose", "monogram": "D" },
+    { "name": "Cica Barrier Cream", "category": "Pelembap", "sold": 108, "revenue": "Rp 8.100.000", "stock": 7, "tone": "sage", "monogram": "C" },
+    { "name": "Cloud Foam Cleanser", "category": "Pembersih wajah", "sold": 96, "revenue": "Rp 5.760.000", "stock": 34, "tone": "lilac", "monogram": "F" },
+    { "name": "Daily Veil Sunscreen SPF 50", "category": "Perlindungan UV", "sold": 83, "revenue": "Rp 6.225.000", "stock": 9, "tone": "gold", "monogram": "S" }
+  ],
+  "orders": [
+    { "id": "RG-2481", "customer": "Nadia Putri", "initials": "NP", "date": "2026-12-11T09:48:00Z", "items": 2, "total": 265000, "status": "processing", "payment": "Lunas", "tone": "rose" },
+    { "id": "RG-2480", "customer": "Alya Rahma", "initials": "AR", "date": "2026-12-11T09:22:00Z", "items": 1, "total": 185000, "status": "shipped", "payment": "Lunas", "tone": "lilac" },
+    { "id": "RG-2479", "customer": "Dina Maharani", "initials": "DM", "date": "2026-12-11T08:56:00Z", "items": 3, "total": 412000, "status": "completed", "payment": "Lunas", "tone": "sage" },
+    { "id": "RG-2478", "customer": "Salsa Nabila", "initials": "SN", "date": "2026-12-10T16:37:00Z", "items": 2, "total": 298000, "status": "processing", "payment": "Menunggu", "tone": "gold" },
+    { "id": "RG-2477", "customer": "Maya Puspita", "initials": "MP", "date": "2026-12-10T14:12:00Z", "items": 1, "total": 145000, "status": "shipped", "payment": "Lunas", "tone": "rose" },
+    { "id": "RG-2476", "customer": "Citra Lestari", "initials": "CL", "date": "2026-12-10T10:05:00Z", "items": 4, "total": 536000, "status": "completed", "payment": "Lunas", "tone": "lilac" }
+  ],
+  "lowStock": [
+    { "name": "Cica Barrier Cream", "variant": "50 ml", "stock": 7, "tone": "sage" },
+    { "name": "Daily Veil Sunscreen", "variant": "SPF 50 · 30 ml", "stock": 9, "tone": "gold" },
+    { "name": "Rosewater Toner", "variant": "100 ml", "stock": 4, "tone": "rose" }
+  ],
+  "customers": [
+    { "name": "Alya Rahma", "initials": "AR", "orders": 18, "spent": "Rp 3.840.000", "tone": "lilac" },
+    { "name": "Nadia Putri", "initials": "NP", "orders": 15, "spent": "Rp 3.260.000", "tone": "rose" },
+    { "name": "Citra Lestari", "initials": "CL", "orders": 12, "spent": "Rp 2.910.000", "tone": "sage" },
+    { "name": "Maya Puspita", "initials": "MP", "orders": 10, "spent": "Rp 2.450.000", "tone": "gold" }
+  ]
+}

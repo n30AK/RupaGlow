@@ -1,0 +1,49 @@
+{
+  "repository": "n30AK/RupaGlow",
+  "supabaseProject": "rupaglow",
+  "databaseStatus": "ACTIVE_HEALTHY",
+  "databaseRegion": "ap-northeast-2",
+  "syncedIssueCount": 0,
+  "workflowCount": 3,
+  "snapshotAt": "2026-12-11T11:24:41Z",
+  "storeSchema": {
+    "tablesReady": 5,
+    "authUsers": 0,
+    "staff": 0,
+    "products": 0,
+    "customers": 0,
+    "orders": 0,
+    "orderItems": 0,
+    "summaryRpc": "ready"
+  },
+  "recentRuns": [
+    {
+      "workflow": "Sync GitHub issues to Supabase",
+      "event": "workflow_dispatch",
+      "result": "success",
+      "detail": "Backfill selesai · 0 issue ditemukan",
+      "createdAt": "2026-12-11T10:03:11Z",
+      "url": "https://github.com/n30AK/RupaGlow/actions/runs/48759928934",
+      "icon": "sync"
+    },
+    {
+      "workflow": "Deploy Supabase migrations",
+      "event": "push ke main",
+      "result": "success",
+      "detail": "Migration github_issues diterapkan",
+      "createdAt": "2026-12-11T09:58:23Z",
+      "url": "https://github.com/n30AK/RupaGlow/actions/runs/48759150521",
+      "icon": "database"
+    },
+    {
+      "workflow": "Tests",
+      "event": "push ke main",
+      "result": "success",
+      "detail": "6 tes lulus",
+      "createdAt": "2026-12-11T09:58:23Z",
+      "url": "https://github.com/n30AK/RupaGlow/actions/runs/48759150433",
+      "icon": "check"
+    }
+  ],
+  "issues": []
+}
