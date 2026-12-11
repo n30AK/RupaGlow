@@ -59,5 +59,22 @@
     { "name": "Nadia Putri", "initials": "NP", "orders": 15, "spent": "Rp 3.260.000", "tone": "rose" },
     { "name": "Citra Lestari", "initials": "CL", "orders": 12, "spent": "Rp 2.910.000", "tone": "sage" },
     { "name": "Maya Puspita", "initials": "MP", "orders": 10, "spent": "Rp 2.450.000", "tone": "gold" }
-  ]
+  ],
+  "salonDemo": {
+    "summary": { "appointments": 5, "confirmed": 2, "services": 5 },
+    "services": [
+      { "id": "facial-glow", "name": "Facial Glow Renewal", "category": "Perawatan wajah", "durationMinutes": 75, "price": 385000, "bookingsThisWeek": 18, "tone": "rose", "description": "Pembersihan dan hidrasi wajah · contoh layanan" },
+      { "id": "hydra-infusion", "name": "Hydra Skin Infusion", "category": "Perawatan hidrasi", "durationMinutes": 60, "price": 325000, "bookingsThisWeek": 14, "tone": "sage", "description": "Perawatan hidrasi · contoh layanan" },
+      { "id": "deep-cleansing", "name": "Deep Cleansing Facial", "category": "Perawatan wajah", "durationMinutes": 50, "price": 275000, "bookingsThisWeek": 12, "tone": "lilac", "description": "Pembersihan wajah · contoh layanan" },
+      { "id": "calm-repair", "name": "Calm & Repair Treatment", "category": "Perawatan menenangkan", "durationMinutes": 70, "price": 345000, "bookingsThisWeek": 9, "tone": "gold", "description": "Perawatan kulit sensitif · contoh layanan" },
+      { "id": "skin-consultation", "name": "Konsultasi Kulit", "category": "Konsultasi", "durationMinutes": 25, "price": 100000, "bookingsThisWeek": 7, "tone": "rose", "description": "Sesi konsultasi · contoh layanan" }
+    ],
+    "appointments": [
+      { "id": "RSV-071", "time": "09.30", "customer": "Nadia Putri", "service": "Facial Glow Renewal", "staff": "Ayu", "status": "completed" },
+      { "id": "RSV-072", "time": "11.00", "customer": "Alya Rahma", "service": "Hydra Skin Infusion", "staff": "Dina", "status": "confirmed" },
+      { "id": "RSV-073", "time": "13.30", "customer": "Maya Puspita", "service": "Deep Cleansing Facial", "staff": "Rani", "status": "in_progress" },
+      { "id": "RSV-074", "time": "15.00", "customer": "Citra Lestari", "service": "Calm & Repair Treatment", "staff": "Ayu", "status": "confirmed" },
+      { "id": "RSV-075", "time": "16.30", "customer": "Salsa Nabila", "service": "Konsultasi Kulit", "staff": "Dina", "status": "waiting" }
+    ]
+  }
 }

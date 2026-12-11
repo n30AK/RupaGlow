@@ -222,6 +222,42 @@ h1 { margin: 0; color: #2e4035; font-size: 26px; font-weight: 660; letter-spacin
 .integration-check { display: grid; place-items: center; width: 15px; height: 15px; color: white; font-size: 9px; font-style: normal; }
 .integration-link { display: block; padding-top: 9px; color: #69836f; border-top: 1px solid #f1f2ef; font-size: 7px; font-weight: 700; }
 .integration-link span { float: right; }
+.salon-section { margin-bottom: 13px; }
+.salon-header { align-items: center; }
+.salon-sim-badge { display: inline-flex; align-items: center; gap: 6px; padding: 7px 9px; color: #9b725d; background: #fbf3e9; border: 1px solid #f0e3d2; border-radius: 7px; font-size: 7px; font-weight: 800; letter-spacing: .05em; white-space: nowrap; }
+.salon-sim-badge i { width: 6px; height: 6px; background: #d2a071; border-radius: 50%; }
+.salon-demo-note { display: flex; align-items: center; gap: 8px; padding: 9px 10px; margin-top: 12px; color: #93765f; background: #fcf8f1; border: 1px solid #f2ebdf; border-radius: 8px; }
+.salon-demo-note > span { display: grid; flex: 0 0 auto; place-items: center; width: 15px; height: 15px; border: 1px solid #d8c19f; border-radius: 50%; font-family: Georgia, serif; font-size: 10px; font-style: italic; }
+.salon-demo-note p { margin: 0; color: #998777; font-size: 8px; line-height: 1.5; }
+.salon-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 10px 0 12px; }
+.salon-stat { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; padding: 9px 12px; background: #fcfcfa; border: 1px solid #f0f1ed; border-radius: 8px; }
+.salon-stat span { color: #8e9990; font-size: 8px; }
+.salon-stat strong { color: #526b58; font-size: 14px; font-weight: 720; }
+.salon-layout { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.15fr); gap: 11px; }
+.salon-panel { min-width: 0; padding: 12px 13px; background: #fcfcfa; border: 1px solid #eff0ec; border-radius: 9px; }
+.salon-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding-bottom: 9px; border-bottom: 1px solid #eeefeb; }
+.salon-panel-heading h3 { margin: 0; color: #506056; font-size: 10px; font-weight: 700; }
+.salon-panel-heading small { display: block; margin-top: 4px; color: #9da69e; font-size: 7px; }
+.salon-action { min-height: 27px; padding: 0 8px; font-size: 7px; white-space: nowrap; }
+.salon-service-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 9px 0; border-bottom: 1px solid #f0f1ed; }
+.salon-service-row:last-child, .salon-appointment-row:last-child { border-bottom: 0; }
+.salon-service-icon { display: grid; place-items: center; width: 30px; height: 32px; color: #746c61; border-radius: 8px; font-family: Georgia, serif; font-size: 12px; }
+.salon-service-info, .salon-service-price { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.salon-service-info strong { overflow: hidden; color: #526258; font-size: 8px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.salon-service-info small, .salon-service-price small { overflow: hidden; color: #9ca59d; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.salon-service-price { align-items: flex-end; white-space: nowrap; }
+.salon-service-price strong { color: #627b67; font-size: 8px; font-weight: 700; }
+.salon-appointment-row { display: grid; grid-template-columns: 43px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-height: 49px; border-bottom: 1px solid #f0f1ed; }
+.salon-appointment-time { display: flex; flex-direction: column; gap: 2px; color: #617a67; font-size: 9px; font-weight: 750; }
+.salon-appointment-time small { color: #a2aaa3; font-size: 6px; font-weight: 500; }
+.salon-appointment-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.salon-appointment-info strong { overflow: hidden; color: #59685e; font-size: 8px; font-weight: 680; text-overflow: ellipsis; white-space: nowrap; }
+.salon-appointment-info small { overflow: hidden; color: #9ca59d; font-size: 7px; text-overflow: ellipsis; white-space: nowrap; }
+.salon-appointment-status { display: inline-flex; align-items: center; gap: 4px; padding: 5px 6px; border-radius: 6px; font-size: 6px; font-weight: 700; white-space: nowrap; }
+.salon-appointment-status i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; }
+.salon-appointment-status.status-confirmed { color: #64876d; background: #edf4ee; }
+.salon-appointment-status.status-in-progress { color: #aa8056; background: #f8f1e7; }
+.salon-appointment-status.status-waiting { color: #79739a; background: #f1eff7; }
 .customers-card { margin-bottom: 13px; }
 .customer-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px; margin-top: 13px; }
 .customer-card { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 10px 9px; background: #fcfcfa; border: 1px solid #f0f1ed; border-radius: 9px; }
@@ -268,15 +304,15 @@ h1 { margin: 0; color: #2e4035; font-size: 26px; font-weight: 660; letter-spacin
 @media (max-width: 720px) {
   .topbar { height: 58px; padding: 0 15px; }.breadcrumb { font-size: 9px; }.topbar-right { gap: 8px; }.search-box { width: min(45vw, 190px); height: 31px; }.search-box kbd, .topbar-profile span, .topbar-divider, .profile-chevron { display: none; }.topbar-profile { gap: 0; }
   .page-wrap { padding: 22px 15px 19px; }.page-heading { align-items: flex-start; flex-direction: column; gap: 14px; }.page-heading h1 { font-size: 24px; }.heading-actions { justify-content: flex-start; max-width: unset; width: 100%; }.demo-badge { display: inline-flex; }.range-select { margin-left: auto; }
-  .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }.metric-card { min-height: 105px; }.metric-value { font-size: 19px; }.dashboard-grid-top, .dashboard-grid-bottom { grid-template-columns: 1fr; }.sales-card, .products-card { min-height: unset; }.chart-container { height: 190px; }
+  .metric-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }.metric-card { min-height: 105px; }.metric-value { font-size: 19px; }.dashboard-grid-top, .dashboard-grid-bottom { grid-template-columns: 1fr; }.sales-card, .products-card { min-height: unset; }.chart-container { height: 190px; }.salon-layout { grid-template-columns: 1fr; }
   .side-stack { grid-template-columns: 1fr 1fr; align-items: stretch; }.stock-card, .integrations-card { min-height: 200px; }.customer-grid { gap: 7px; }.customer-card { gap: 6px; padding: 9px 7px; }
   .orders-card { padding-top: 14px; }.filter-tabs { gap: 10px; }.filter-tab { font-size: 7px; }.data-table th, .data-table td { padding-right: 7px; padding-left: 7px; }.data-table th:nth-child(3), .data-table td:nth-child(3) { display: none; }
 }
 @media (max-width: 500px) {
   .sidebar { top: auto; right: 0; bottom: 0; left: 0; width: 100%; height: 58px; flex-direction: row; justify-content: center; padding: 4px 8px; border-top: 1px solid #e9ece7; border-right: 0; }
-  .brand, .sidebar-spacer, .sidebar-caption, .nav-list-lower, .profile-row { display: none; }.nav-list { display: flex; justify-content: space-around; width: 100%; }.nav-item { width: 47px; min-height: 45px; }.nav-item.active { background: #eef4ee; }
+  .brand, .sidebar-spacer, .sidebar-caption, .nav-list-lower, .profile-row { display: none; }.nav-list { display: flex; justify-content: space-around; width: 100%; }.nav-item { width: 42px; min-height: 45px; }.nav-item.active { background: #eef4ee; }
   .main-content { margin-left: 0; padding-bottom: 58px; }.search-box { width: 39vw; }.search-box input { font-size: 8px; }.notification-button { width: 29px; height: 29px; }.auth-button { min-height: 28px; padding: 0 7px; font-size: 7px; }
   .page-wrap { padding-right: 12px; padding-left: 12px; }.page-heading h1 { font-size: 22px; }.demo-notice { align-items: flex-start; padding: 8px; }.demo-notice p { font-size: 7px; }.metric-card { padding: 12px 10px; }.metric-heading { font-size: 8px; }.metric-foot { flex-wrap: wrap; font-size: 7px; }.trend-up { font-size: 7px; }
-  .side-stack { grid-template-columns: 1fr; }.stock-card, .integrations-card { min-height: unset; }.customers-card { padding: 13px 11px; }.customer-grid { grid-template-columns: 1fr 1fr; }.customer-spend strong { font-size: 6px; }.table-toolbar { padding-right: 10px; padding-left: 10px; }.orders-card > .card-header { padding-right: 10px; padding-left: 10px; }.data-table { min-width: 510px; }.orders-header .button { min-height: 29px; padding: 0 8px; font-size: 8px; }.page-footer { flex-direction: column; gap: 5px; }
+  .side-stack { grid-template-columns: 1fr; }.stock-card, .integrations-card { min-height: unset; }.salon-header { align-items: flex-start; flex-direction: column; }.salon-summary { gap: 6px; }.salon-stat { align-items: flex-start; flex-direction: column; gap: 4px; padding: 8px; }.salon-stat span { font-size: 7px; }.salon-panel { padding: 10px; }.salon-panel-heading { align-items: flex-start; }.salon-appointment-row { grid-template-columns: 38px minmax(0,1fr) auto; gap: 5px; }.salon-appointment-status { padding: 4px; }.customers-card { padding: 13px 11px; }.customer-grid { grid-template-columns: 1fr 1fr; }.customer-spend strong { font-size: 6px; }.table-toolbar { padding-right: 10px; padding-left: 10px; }.orders-card > .card-header { padding-right: 10px; padding-left: 10px; }.data-table { min-width: 510px; }.orders-header .button { min-height: 29px; padding: 0 8px; font-size: 8px; }.page-footer { flex-direction: column; gap: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
