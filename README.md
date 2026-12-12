@@ -64,7 +64,10 @@ Output default adalah `dist/salon-sites/<tenantSlug>`; `--force` mengganti hanya
 ```powershell
 # Pastikan sedang berada di root repositori; hasilnya harus True.
 Test-Path .\scripts\build-salon-site.mjs
-npm run build:salon-demo
+# Gunakan npm.cmd agar tidak diblokir policy untuk skrip PowerShell npm.ps1.
+npm.cmd run build:salon-demo
+# Alternatif tanpa npm:
+node .\scripts\build-salon-site.mjs --config .\preview\salon-site\site-config.json --force
 ```
 
 `heroImage` dapat berupa URL HTTPS publik atau path `./...` relatif ke folder file konfigurasi; aset gambar lokal itu ikut disalin ke bundle. Judul dan metadata berbagi halaman juga diberi brand salon saat build, sebelum JavaScript berjalan. Builder hanya menerima field yang aman untuk publik dan saat ini menolak konfigurasi live karena backend reservasi belum tersedia.
