@@ -77,5 +77,8 @@ Untuk produksi, setiap pelanggan salon memerlukan konfigurasi/brand dan domain a
 ## Validasi lokal
 
 ```sh
+npm ci
 npm test
 ```
+
+Di Windows PowerShell, gunakan `npm.cmd ci` lalu `npm.cmd test` jika Execution Policy memblokir `npm.ps1`. Build situs demo sendiri tetap bisa dijalankan langsung dengan Node dan tidak memerlukan dependensi test.

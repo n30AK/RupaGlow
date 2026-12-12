@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { copyFile, cp, mkdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -259,6 +259,18 @@ async function copyLocalHeroImage(configPath, config, outputDirectory) {
   await copyFile(assetPath, outputPath);
 }
 
+async function buildFingerprint(directory, workerTemplate, config) {
+  const hash = createHash('sha256');
+  const files = ['index.html', 'app.js', 'styles.css', 'site-config.json', 'manifest.webmanifest', 'site-icon.svg'];
+  if (config.heroImage?.startsWith('./')) files.push(localHeroImageParts(config.heroImage).join('/'));
+  for (const file of files) {
+    const filePath = file.includes('/') ? resolve(directory, ...file.split('/')) : resolve(directory, file);
+    hash.update(file).update('\\0').update(await readFile(filePath)).update('\\0');
+  }
+  hash.update(workerTemplate);
+  return hash.digest('hex').slice(0, 12);
+}
+
 async function publishBuild(temporary, destination, force) {
   const destinationExists = await pathExists(destination);
   if (!destinationExists) {
@@ -313,12 +325,16 @@ export async function buildSalonSite({ configPath, outputPath, force = false } =
     const workerPath = resolve(temporary, 'sw.js');
     const worker = await readFile(workerPath, 'utf8');
     const heroMarker = "const HERO_IMAGE = './images/studio-hero.jpg';";
-    if (!worker.includes(heroMarker)) throw new Error('Service worker template is missing the hero image marker.');
+    const cacheMarker = "const CACHE_NAME = 'rupaglow-salon-site-v1';";
+    if (!worker.includes(heroMarker) || !worker.includes(cacheMarker)) throw new Error('Service worker template is missing tenant asset/cache markers.');
     const offlineHeroImage = config.heroImage === undefined
       ? './images/studio-hero.jpg'
       : config.heroImage.startsWith('./') ? config.heroImage : null;
-    const tenantWorker = worker
-      .replace(heroMarker, `const HERO_IMAGE = ${JSON.stringify(offlineHeroImage)};`)
+    const workerWithHero = worker.replace(heroMarker, `const HERO_IMAGE = ${JSON.stringify(offlineHeroImage)};`);
+    const fingerprint = await buildFingerprint(temporary, workerWithHero, config);
+    const cacheName = `rupaglow-salon-${config.tenantSlug}-${fingerprint}`;
+    const tenantWorker = workerWithHero
+      .replace(cacheMarker, `const CACHE_NAME = ${JSON.stringify(cacheName)};`)
       .replaceAll('rupaglow-salon-site', `rupaglow-salon-${config.tenantSlug}`);
     await writeFile(workerPath, tenantWorker);
     await publishBuild(temporary, destination, force);

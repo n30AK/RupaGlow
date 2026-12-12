@@ -19,6 +19,13 @@ function toast(message) {
   window.setTimeout(() => node.classList.remove('visible'), 3000);
 }
 
+function setSimulationStatus(message, state = 'ready') {
+  const status = $('#simulation-status');
+  if (!status) return;
+  status.textContent = message;
+  status.dataset.state = state;
+}
+
 function setBranding(config) {
   const name = config.brandName || 'Salon Anda';
   const brandMark = String(config.brandMark || name.slice(0, 2)).slice(0, 2);
@@ -76,6 +83,10 @@ function renderServiceCatalog() {
 function renderServiceFinder() {
   const choices = $('#finder-choices');
   choices.replaceChildren();
+  if (!Array.isArray(siteConfig.serviceFinder) || siteConfig.serviceFinder.length === 0) {
+    setSimulationStatus('Pilihan simulasi belum tersedia untuk salon ini.', 'error');
+    return;
+  }
   for (const [index, option] of siteConfig.serviceFinder.entries()) {
     const button = document.createElement('button');
     button.className = `finder-choice${index === 0 ? ' active' : ''}`;
@@ -86,6 +97,7 @@ function renderServiceFinder() {
     choices.append(button);
   }
   updateFinder(siteConfig.serviceFinder[0]?.id);
+  setSimulationStatus(`Simulasi siap — ${siteConfig.serviceFinder.length} pilihan tersedia. Pilih satu untuk melihat rekomendasi layanan.`);
 }
 
 function updateFinder(finderId) {
@@ -240,8 +252,8 @@ function bindControls() {
 }
 
 async function start() {
-  bindControls();
   try {
+    bindControls();
     const response = await fetch('./site-config.json', { cache: 'no-store' });
     if (!response.ok) throw new Error('Konfigurasi website salon belum tersedia.');
     siteConfig = await response.json();
@@ -250,6 +262,7 @@ async function start() {
     renderServiceFinder();
     renderReservationChoices();
   } catch (error) {
+    setSimulationStatus('Simulasi tidak dapat dimuat. Pastikan file site-config.json tersedia, lalu muat ulang halaman.', 'error');
     toast(error instanceof Error ? error.message : 'Website demo tidak dapat dimuat.');
   }
 }

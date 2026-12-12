@@ -85,7 +85,12 @@
             <div class="simulator-foot"><span class="simulator-icon">✳</span><span><strong>Pilihan tetap di tanganmu</strong><small>Konsultasikan kenyamanan dan preferensi langsung dengan terapis salon.</small></span></div>
           </div>
           <div class="simulator-card">
-            <div class="finder-choices"><span class="field-label">Apa yang ingin kamu rasakan?</span><div class="choice-list" id="finder-choices"></div></div>
+            <div class="finder-choices">
+              <span class="field-label">Apa yang ingin kamu rasakan?</span>
+              <p class="simulation-status" id="simulation-status" role="status" aria-live="polite">Memuat pilihan simulasi…</p>
+              <noscript><p class="simulation-status" data-state="error">Aktifkan JavaScript di browser untuk menjalankan simulasi.</p></noscript>
+              <div class="choice-list" id="finder-choices"></div>
+            </div>
             <div class="match-result" id="match-result" aria-live="polite">
               <div class="match-topline"><span class="match-pill"><i></i> SIMULASI PILIHAN</span><span class="match-number" id="match-number">01 / 03</span></div>
               <div class="match-content"><div class="match-illustration"><span class="illustration-orbit orbit-one"></span><span class="illustration-orbit orbit-two"></span><span class="illustration-face">✦</span><span class="illustration-leaf">⌁</span></div><div class="match-copy"><small id="match-focus">PILIHAN UNTUKMU</small><h3 id="match-name">Facial Glow Renewal</h3><p id="match-description">Rangkaian pembersihan, masker, dan finishing yang dapat disesuaikan saat konsultasi.</p><div class="match-meta"><span id="match-duration">75 menit</span><span id="match-price">Rp 385.000</span></div></div></div>

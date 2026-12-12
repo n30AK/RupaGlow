@@ -52,7 +52,7 @@ test('builder creates a separately branded public bundle with its own PWA identi
   assert.equal(manifest.name, 'Luna <Glow> & "Co" · Perawatan & Reservasi');
   assert.equal(manifest.theme_color, '#244b3a');
   assert.match(icon, /lb/);
-  assert.match(worker, /rupaglow-salon-luna-beauty-studio-v1/);
+  assert.match(worker, /const CACHE_NAME = "rupaglow-salon-luna-beauty-studio-[a-f0-9]{12}";/);
   assert.match(worker, /const HERO_IMAGE = "\.\/assets\/luna%20hero\.jpg";/);
   assert.doesNotMatch(worker, /const HERO_IMAGE = '\.\/images\/studio-hero\.jpg';/);
   assert.match(publicHtml, /<title>Luna &lt;Glow&gt; &amp; &quot;Co&quot; · Perawatan &amp; Reservasi<\/title>/);
@@ -69,6 +69,11 @@ test('builder creates a separately branded public bundle with its own PWA identi
   await writeFile(tenantConfigPath, JSON.stringify(tenant));
   const rebuiltPath = await buildSalonSite({ configPath: tenantConfigPath, outputPath, force: true });
   const rebuiltConfig = JSON.parse(await readFile(join(rebuiltPath, 'site-config.json'), 'utf8'));
+  const rebuiltWorker = await readFile(join(rebuiltPath, 'sw.js'), 'utf8');
+  const previousCacheName = worker.match(/const CACHE_NAME = "([^"]+)";/)?.[1];
+  const rebuiltCacheName = rebuiltWorker.match(/const CACHE_NAME = "([^"]+)";/)?.[1];
   assert.equal(rebuiltConfig.tagline, 'Versi terbaru Luna');
+  assert.ok(previousCacheName && rebuiltCacheName);
+  assert.notEqual(rebuiltCacheName, previousCacheName);
   await assert.rejects(readFile(join(rebuiltPath, 'stale-build-marker.txt')), { code: 'ENOENT' });
 });
