@@ -1,4 +1,5 @@
-import { cp, mkdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
+import { randomUUID } from 'node:crypto';
+import { copyFile, cp, mkdir, readFile, realpath, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { basename, dirname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -28,6 +29,24 @@ function requireString(value, field, maxLength) {
 function rejectUnknownFields(value, allowedFields, field) {
   const unknown = Object.keys(value).filter((key) => !allowedFields.has(key));
   if (unknown.length) throw new Error(`Unknown ${field} field(s): ${unknown.join(', ')}.`);
+}
+
+function localHeroImageParts(heroImage) {
+  const encodedPath = heroImage.slice(2);
+  if (!encodedPath || encodedPath.includes('\\') || /[?#]/.test(encodedPath) || /%(?:2e|2f|5c)/i.test(encodedPath)) {
+    throw new Error('heroImage must use a safe local ./ path without query, fragment, or encoded traversal.');
+  }
+  let decodedPath;
+  try {
+    decodedPath = decodeURIComponent(encodedPath);
+  } catch {
+    throw new Error('heroImage contains invalid URL encoding.');
+  }
+  const parts = decodedPath.split('/');
+  if (parts.some((part) => !part || part === '.' || part === '..' || /[<>:"|?*\x00-\x1f]/.test(part))) {
+    throw new Error('heroImage must resolve to a safe local asset path without traversal.');
+  }
+  return parts;
 }
 
 export function validateSalonConfig(config) {
@@ -100,9 +119,16 @@ export function validateSalonConfig(config) {
   if (config.heroImage !== undefined) {
     if (typeof config.heroImage !== 'string') throw new Error('heroImage must be a public HTTPS URL or local relative path.');
     if (config.heroImage.startsWith('https://')) {
-      const imageUrl = new URL(config.heroImage);
-      if (imageUrl.username || imageUrl.password) throw new Error('heroImage cannot contain URL credentials.');
-    } else if (!config.heroImage.startsWith('./') || config.heroImage.split('/').includes('..')) {
+      let imageUrl;
+      try {
+        imageUrl = new URL(config.heroImage);
+      } catch {
+        throw new Error('heroImage must be a valid public HTTPS URL or local relative path.');
+      }
+      if (imageUrl.protocol !== 'https:' || imageUrl.username || imageUrl.password) throw new Error('heroImage must be public and cannot contain URL credentials.');
+    } else if (config.heroImage.startsWith('./')) {
+      localHeroImageParts(config.heroImage);
+    } else {
       throw new Error('heroImage must use a local ./ path or a public HTTPS URL.');
     }
   }
@@ -149,20 +175,72 @@ async function pathExists(path) {
   }
 }
 
-export async function buildSalonSite({ configPath, outputPath } = {}) {
+async function copyLocalHeroImage(configPath, config, outputDirectory) {
+  if (!config.heroImage || config.heroImage.startsWith('https://')) return;
+  const assetParts = localHeroImageParts(config.heroImage);
+  const configDirectory = await realpath(dirname(configPath));
+  const sourcePath = resolve(configDirectory, ...assetParts);
+  if (!isInside(configDirectory, sourcePath)) throw new Error('Local heroImage must stay inside the tenant config directory.');
+
+  let assetPath;
+  try {
+    assetPath = await realpath(sourcePath);
+  } catch (error) {
+    if (error?.code === 'ENOENT') throw new Error(`Local heroImage asset was not found relative to the tenant config: ${config.heroImage}`);
+    throw error;
+  }
+  if (!isInside(configDirectory, assetPath)) throw new Error('Local heroImage cannot resolve through a symlink outside the tenant config directory.');
+  if (!(await stat(assetPath)).isFile()) throw new Error(`Local heroImage must point to a file: ${config.heroImage}`);
+
+  const outputPath = resolve(outputDirectory, ...assetParts);
+  if (!isInside(outputDirectory, outputPath)) throw new Error('Local heroImage output path must stay inside the site bundle.');
+  await mkdir(dirname(outputPath), { recursive: true });
+  await copyFile(assetPath, outputPath);
+}
+
+async function publishBuild(temporary, destination, force) {
+  const destinationExists = await pathExists(destination);
+  if (!destinationExists) {
+    await rename(temporary, destination);
+    return;
+  }
+  if (!force) throw new Error(`Output path already exists: ${destination} (pass --force to replace this generated bundle)`);
+
+  const backup = resolve(dirname(destination), `.${basename(destination)}.backup-${randomUUID()}`);
+  await rename(destination, backup);
+  try {
+    await rename(temporary, destination);
+  } catch (error) {
+    try {
+      await rename(backup, destination);
+    } catch (restoreError) {
+      throw new Error(`${error.message} The prior bundle remains at ${backup}; automatic restore failed: ${restoreError.message}`, { cause: error });
+    }
+    throw error;
+  }
+  try {
+    await rm(backup, { recursive: true, force: true });
+  } catch (error) {
+    console.warn(`New bundle is ready, but the previous bundle backup could not be removed: ${backup} (${error.message})`);
+  }
+}
+
+export async function buildSalonSite({ configPath, outputPath, force = false } = {}) {
   if (!configPath) throw new Error('Pass --config with a public tenant JSON file.');
+  if (typeof force !== 'boolean') throw new Error('force must be a boolean.');
   const configFile = resolve(configPath);
   const config = validateSalonConfig(JSON.parse(await readFile(configFile, 'utf8')));
   const destination = resolveOutputPath(outputPath, config);
-  if (await pathExists(destination)) throw new Error(`Output path already exists: ${destination}`);
+  if (!force && await pathExists(destination)) throw new Error(`Output path already exists: ${destination} (pass --force to replace this generated bundle)`);
 
   const parent = dirname(destination);
   await mkdir(parent, { recursive: true });
-  const temporary = resolve(parent, `.${basename(destination)}.tmp-${process.pid}`);
+  const temporary = resolve(parent, `.${basename(destination)}.tmp-${randomUUID()}`);
   if (await pathExists(temporary)) throw new Error(`Temporary build path already exists: ${temporary}`);
 
   try {
     await cp(templateRoot, temporary, { recursive: true, errorOnExist: true, force: false });
+    await copyLocalHeroImage(configFile, config, temporary);
     await writeFile(resolve(temporary, 'site-config.json'), `${JSON.stringify(config, null, 2)}\n`);
     const manifestPath = resolve(temporary, 'manifest.webmanifest');
     const manifest = manifestFor(config, JSON.parse(await readFile(manifestPath, 'utf8')));
@@ -171,7 +249,7 @@ export async function buildSalonSite({ configPath, outputPath } = {}) {
     const workerPath = resolve(temporary, 'sw.js');
     const worker = await readFile(workerPath, 'utf8');
     await writeFile(workerPath, worker.replaceAll('rupaglow-salon-site', `rupaglow-salon-${config.tenantSlug}`));
-    await rename(temporary, destination);
+    await publishBuild(temporary, destination, force);
     return destination;
   } catch (error) {
     await rm(temporary, { recursive: true, force: true });
@@ -184,6 +262,10 @@ function parseArgs(args) {
   for (let index = 0; index < args.length; index += 1) {
     const value = args[index];
     if (value === '--help' || value === '-h') return { help: true };
+    if (value === '--force') {
+      options.force = true;
+      continue;
+    }
     if (!['--config', '--out'].includes(value)) throw new Error(`Unknown option: ${value}`);
     const next = args[index + 1];
     if (!next || next.startsWith('--')) throw new Error(`${value} requires a path.`);
@@ -198,7 +280,9 @@ function parseArgs(args) {
 async function main() {
   const options = parseArgs(process.argv.slice(2));
   if (options.help) {
-    console.log('Usage: node scripts/build-salon-site.mjs --config <public-tenant.json> [--out <directory>]');
+    console.log('Usage: node scripts/build-salon-site.mjs --config <public-tenant.json> [--out <directory>] [--force]');
+    console.log('Run from the repository root; relative paths are resolved from the current directory.');
+    console.log('Use --force to replace an existing generated bundle. Local hero images are copied beside the tenant config.');
     console.log('Builds an isolated demo-only public website bundle. Live booking is intentionally blocked.');
     return;
   }

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,6 +15,7 @@ test('tenant site builder accepts only public demo configuration', () => {
   assert.throws(() => validateSalonConfig({ ...sourceConfig, isDemo: false }), /live booking is not connected/);
   assert.throws(() => validateSalonConfig({ ...sourceConfig, tenantSlug: '../admin' }), /tenantSlug/);
   assert.throws(() => validateSalonConfig({ ...sourceConfig, brandMark: '<x' }), /brandMark/);
+  assert.throws(() => validateSalonConfig({ ...sourceConfig, heroImage: './%2e%2e/private.jpg' }), /heroImage/);
   assert.throws(() => validateSalonConfig({
     ...sourceConfig,
     services: [{ ...sourceConfig.services[0], internalNote: 'private' }],
@@ -29,10 +30,14 @@ test('builder creates a separately branded public bundle with its own PWA identi
     tenantSlug: 'luna-beauty-studio',
     brandName: 'Luna Beauty Studio',
     brandMark: 'lb',
+    heroImage: './assets/luna%20hero.jpg',
     theme: { ...sourceConfig.theme, forest: '#244b3a', paper: '#fffaf3' },
   };
   const tenantConfigPath = join(temporaryRoot, 'luna-config.json');
   const outputPath = join(temporaryRoot, 'luna-public-site');
+  const heroAsset = Buffer.from('luna tenant hero fixture');
+  await mkdir(join(temporaryRoot, 'assets'), { recursive: true });
+  await writeFile(join(temporaryRoot, 'assets/luna hero.jpg'), heroAsset);
   await writeFile(tenantConfigPath, JSON.stringify(tenant));
 
   const builtPath = await buildSalonSite({ configPath: tenantConfigPath, outputPath });
@@ -48,5 +53,14 @@ test('builder creates a separately branded public bundle with its own PWA identi
   assert.match(icon, /Luna|lb/);
   assert.match(worker, /rupaglow-salon-luna-beauty-studio-v1/);
   assert.doesNotMatch(publicHtml, /href=["'][^"']*(?:\/admin|dashboard|login)/i);
+  assert.deepEqual(await readFile(join(builtPath, 'assets/luna hero.jpg')), heroAsset);
   await assert.rejects(buildSalonSite({ configPath: tenantConfigPath, outputPath }), /already exists/);
+
+  await writeFile(join(builtPath, 'stale-build-marker.txt'), 'old build');
+  tenant.tagline = 'Versi terbaru Luna';
+  await writeFile(tenantConfigPath, JSON.stringify(tenant));
+  const rebuiltPath = await buildSalonSite({ configPath: tenantConfigPath, outputPath, force: true });
+  const rebuiltConfig = JSON.parse(await readFile(join(rebuiltPath, 'site-config.json'), 'utf8'));
+  assert.equal(rebuiltConfig.tagline, 'Versi terbaru Luna');
+  await assert.rejects(readFile(join(rebuiltPath, 'stale-build-marker.txt')), { code: 'ENOENT' });
 });
