@@ -72,7 +72,9 @@ node .\scripts\build-salon-site.mjs --config .\preview\salon-site\site-config.js
 
 `heroImage` dapat berupa URL HTTPS publik atau path `./...` relatif ke folder file konfigurasi; aset gambar lokal itu ikut disalin dan di-cache untuk akses offline PWA. Gambar dari URL eksternal memerlukan koneksi. Judul dan metadata berbagi halaman juga diberi brand salon saat build, sebelum JavaScript berjalan. Builder hanya menerima field yang aman untuk publik dan saat ini menolak konfigurasi live karena backend reservasi belum tersedia.
 
-Untuk produksi, setiap pelanggan salon memerlukan konfigurasi/brand dan domain atau subdomain sendiri, serta backend reservasi yang memisahkan data tenant. Itu belum diaktifkan oleh demo ini.
+Fondasi database tenant dan permintaan reservasi yang terisolasi per salon sudah ditambahkan di migration, tetapi masih di branch pengembangan dan belum diterapkan atau dihubungkan ke situs. Permintaan (jika kelak diaktifkan) berstatus `pending_confirmation`, tidak menahan slot, dan tidak mengirim notifikasi; demo ini tetap tidak menyimpan atau mengirim formulir.
+
+Sebelum siap komersial masih diperlukan integrasi booking end-to-end, proteksi spam/rate limit, notifikasi dan alur konfirmasi, kebijakan privasi/retensi data, keputusan dan konfigurasi domain atau subdomain tiap salon, serta paket langganan dan penagihannya.
 
 ## Validasi lokal
 
