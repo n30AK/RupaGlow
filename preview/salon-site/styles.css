@@ -39,6 +39,9 @@ button { cursor: pointer; }
 .site-nav > a:not(.nav-booking):hover { color: var(--forest); }
 .site-nav .nav-booking { display: inline-flex; align-items: center; gap: 12px; padding: 11px 15px; color: #fff; background: var(--forest); border-radius: 7px; font-size: 10px; transition: .18s ease; }
 .site-nav .nav-booking:hover, .button-primary:hover { background: var(--forest-dark); transform: translateY(-1px); }
+.install-button { min-height: 35px; padding: 0 11px; color: #58745e; background: #eef3eb; border: 1px solid #dce6d9; border-radius: 6px; font-size: 8px; font-weight: 750; }
+.install-button:hover { background: #e4eee1; }
+.offline-banner { position: sticky; top: 76px; z-index: 9; padding: 9px 16px; color: #7c685c; background: #f5ecdf; border-bottom: 1px solid #eadcc9; font-size: 8px; text-align: center; }
 .nav-booking span, .footer-booking span { font-size: 14px; }
 .menu-toggle { display: none; place-items: center; width: 39px; height: 39px; color: var(--forest); background: var(--white); border: 1px solid var(--line); border-radius: 9px; font-size: 17px; }
 .hero { display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: 56px; padding-top: 61px; padding-bottom: 58px; }

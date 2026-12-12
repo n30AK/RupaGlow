@@ -45,7 +45,7 @@ Buka `/salon-site/` pada preview dashboard untuk situs pelanggan yang berdiri se
 PORT=4174 PREVIEW_ROOT=preview/salon-site npm run preview
 ```
 
-`preview/salon-site/site-config.json` menunjukkan identitas, tema, katalog, dan pilihan simulasi milik satu contoh tenant. Pengunjung dapat menjelajahi layanan, mencoba *Ritual Finder*, memilih contoh tanggal/waktu/terapis, lalu melihat pratinjau reservasi. Formulir demo tidak mengirim atau menyimpan data dan bukan booking yang terkonfirmasi.
+`preview/salon-site/site-config.json` menunjukkan identitas, tema, katalog, dan pilihan simulasi milik satu contoh tenant. Pengunjung dapat menjelajahi layanan, mencoba *Ritual Finder*, memilih contoh tanggal/waktu/terapis, lalu melihat pratinjau reservasi. Di browser yang mendukungnya, website dapat dipasang seperti aplikasi (PWA) dan konten publik dapat dibuka offline. Formulir demo tidak mengirim atau menyimpan data dan bukan booking yang terkonfirmasi.
 
 Untuk produksi, setiap pelanggan salon memerlukan konfigurasi/brand dan domain atau subdomain sendiri, serta backend reservasi yang memisahkan data tenant. Itu belum diaktifkan oleh demo ini.
 

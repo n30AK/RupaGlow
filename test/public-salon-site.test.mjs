@@ -5,6 +5,8 @@ import test from 'node:test';
 const siteRoot = new URL('../preview/salon-site/', import.meta.url);
 const html = await readFile(new URL('index.html', siteRoot), 'utf8');
 const app = await readFile(new URL('app.js', siteRoot), 'utf8');
+const worker = await readFile(new URL('sw.js', siteRoot), 'utf8');
+const manifest = JSON.parse(await readFile(new URL('manifest.webmanifest', siteRoot), 'utf8'));
 const config = JSON.parse(await readFile(new URL('site-config.json', siteRoot), 'utf8'));
 
 test('public salon website is a branded standalone tenant site without an admin entry point', async () => {
@@ -14,7 +16,12 @@ test('public salon website is a branded standalone tenant site without an admin 
   assert.doesNotMatch(html, /id=["']login/i);
   assert.match(html, /id="reservasi"/);
   assert.match(html, /href="#reservasi"/);
+  assert.match(html, /rel="manifest"/);
+  assert.equal(manifest.display, 'standalone');
+  assert.equal(manifest.start_url, './');
+  assert.match(app, /navigator\.serviceWorker\.register/);
   assert.ok((await stat(new URL('images/studio-hero.jpg', siteRoot))).size > 10_000);
+  assert.ok((await stat(new URL('site-icon.svg', siteRoot))).size > 100);
 });
 
 test('tenant configuration supplies its own treatments and finder mappings', () => {
@@ -40,6 +47,8 @@ test('public reservation is an explicit local preview, not a live booking reques
   assert.match(html, /tidak mengirim atau menyimpan data/);
   assert.match(html, /belum menjadi reservasi terkonfirmasi/);
   assert.match(app, /fetch\('\.\/site-config\.json'/);
+  assert.match(worker, /request\.method !== 'GET'/);
+  assert.match(worker, /requestUrl\.origin !== self\.location\.origin/);
   assert.doesNotMatch(app, /localStorage|sessionStorage|\/auth\/v1|rest\/v1|service_role/i);
   assert.doesNotMatch(app, /fetch\((?!'\.\/site-config\.json')/);
 });

@@ -179,6 +179,32 @@ function submitReservation(event) {
 }
 
 function bindControls() {
+  let installPrompt;
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    installPrompt = event;
+    $('#install-button').hidden = false;
+  });
+  $('#install-button').addEventListener('click', async () => {
+    if (!installPrompt) return;
+    const prompt = installPrompt;
+    installPrompt = null;
+    $('#install-button').hidden = true;
+    await prompt.prompt();
+    const choice = await prompt.userChoice;
+    if (choice.outcome === 'accepted') toast('Website salon ditambahkan ke layar utama.');
+  });
+  window.addEventListener('appinstalled', () => {
+    $('#install-button').hidden = true;
+    toast('Website salon siap dibuka seperti aplikasi.');
+  });
+  const updateOfflineBanner = () => { $('#offline-banner').hidden = navigator.onLine; };
+  updateOfflineBanner();
+  window.addEventListener('online', updateOfflineBanner);
+  window.addEventListener('offline', updateOfflineBanner);
+  if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* The site still works online if offline support is unavailable. */ });
+  }
   $('#finder-choices').addEventListener('click', (event) => {
     const button = event.target.closest('[data-finder-id]');
     if (button) updateFinder(button.dataset.finderId);

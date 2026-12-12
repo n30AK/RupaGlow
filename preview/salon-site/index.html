@@ -12,6 +12,10 @@
     <meta name="twitter:card" content="summary_large_image" />
     <title>RupaGlow Studio · Perawatan & Reservasi</title>
     <link rel="preload" as="image" href="./images/studio-hero.jpg" />
+    <link rel="icon" href="./site-icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link rel="stylesheet" href="./styles.css" />
     <script src="./app.js" type="module"></script>
   </head>
@@ -28,10 +32,12 @@
           <a href="#layanan">Layanan</a>
           <a href="#simulasi">Coba simulasi</a>
           <a href="#tentang">Tentang</a>
+          <button class="install-button" id="install-button" type="button" hidden>Pasang aplikasi</button>
           <a class="nav-booking" href="#reservasi">Reservasi <span>↗</span></a>
         </nav>
       </div>
     </header>
+    <div class="offline-banner" id="offline-banner" role="status" hidden>Mode offline · halaman dan katalog tersimpan dapat dilihat, tetapi reservasi demo tetap tidak dikirim.</div>
 
     <main>
       <section class="hero site-shell">
