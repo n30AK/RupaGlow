@@ -7,6 +7,7 @@
   },
   "scripts": {
     "test": "node --test",
-    "preview": "node scripts/preview-server.mjs"
+    "preview": "node scripts/preview-server.mjs",
+    "build:salon-demo": "node scripts/build-salon-site.mjs --config preview/salon-site/site-config.json"
   }
 }
