@@ -312,7 +312,15 @@ export async function buildSalonSite({ configPath, outputPath, force = false } =
     await writeFile(resolve(temporary, 'site-icon.svg'), iconFor(config));
     const workerPath = resolve(temporary, 'sw.js');
     const worker = await readFile(workerPath, 'utf8');
-    await writeFile(workerPath, worker.replaceAll('rupaglow-salon-site', `rupaglow-salon-${config.tenantSlug}`));
+    const heroMarker = "const HERO_IMAGE = './images/studio-hero.jpg';";
+    if (!worker.includes(heroMarker)) throw new Error('Service worker template is missing the hero image marker.');
+    const offlineHeroImage = config.heroImage === undefined
+      ? './images/studio-hero.jpg'
+      : config.heroImage.startsWith('./') ? config.heroImage : null;
+    const tenantWorker = worker
+      .replace(heroMarker, `const HERO_IMAGE = ${JSON.stringify(offlineHeroImage)};`)
+      .replaceAll('rupaglow-salon-site', `rupaglow-salon-${config.tenantSlug}`);
+    await writeFile(workerPath, tenantWorker);
     await publishBuild(temporary, destination, force);
     return destination;
   } catch (error) {

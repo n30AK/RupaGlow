@@ -53,6 +53,8 @@ test('builder creates a separately branded public bundle with its own PWA identi
   assert.equal(manifest.theme_color, '#244b3a');
   assert.match(icon, /lb/);
   assert.match(worker, /rupaglow-salon-luna-beauty-studio-v1/);
+  assert.match(worker, /const HERO_IMAGE = "\.\/assets\/luna%20hero\.jpg";/);
+  assert.doesNotMatch(worker, /const HERO_IMAGE = '\.\/images\/studio-hero\.jpg';/);
   assert.match(publicHtml, /<title>Luna &lt;Glow&gt; &amp; &quot;Co&quot; · Perawatan &amp; Reservasi<\/title>/);
   assert.match(publicHtml, /property="og:title" content="Luna &lt;Glow&gt; &amp; &quot;Co&quot; · Perawatan &amp; Reservasi"/);
   assert.match(publicHtml, /aria-label="Luna &lt;Glow&gt; &amp; &quot;Co&quot;, beranda"/);

@@ -1,4 +1,5 @@
 const CACHE_NAME = 'rupaglow-salon-site-v1';
+const HERO_IMAGE = './images/studio-hero.jpg';
 const APP_SCOPE = self.registration.scope;
 const SHELL_FILES = [
   './',
@@ -8,8 +9,8 @@ const SHELL_FILES = [
   './site-config.json',
   './manifest.webmanifest',
   './site-icon.svg',
-  './images/studio-hero.jpg',
-].map((path) => new URL(path, APP_SCOPE).href);
+  HERO_IMAGE,
+].filter(Boolean).map((path) => new URL(path, APP_SCOPE).href);
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
