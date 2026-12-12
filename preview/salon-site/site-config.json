@@ -1,0 +1,90 @@
+{
+  "tenantSlug": "rupaglow-studio-demo",
+  "isDemo": true,
+  "brandName": "RupaGlow Studio",
+  "brandDescriptor": "Beauty & care studio",
+  "tagline": "Ritual perawatan yang terasa personal.",
+  "brandMark": "rg",
+  "theme": { "forest": "#325b49", "forestDark": "#274a3b", "paper": "#f8f7f2", "rose": "#c58e81" },
+  "heroImage": "./images/studio-hero.jpg",
+  "heroImageAlt": "Contoh ruang perawatan salon yang tenang dan terang",
+  "heroTitle": "Waktunya merawat diri dengan caramu.",
+  "heroCopy": "Temukan layanan yang ingin kamu coba, lihat gambaran sesinya, lalu pilih jadwal dengan lebih nyaman.",
+  "locationLabel": "Lokasi salon bisa diatur pemilik studio",
+  "businessHours": "Jam operasional dapat disesuaikan",
+  "currency": "IDR",
+  "services": [
+    {
+      "id": "facial-glow-renewal",
+      "name": "Facial Glow Renewal",
+      "category": "Perawatan wajah",
+      "durationMinutes": 75,
+      "price": 385000,
+      "description": "Rangkaian pembersihan, masker, dan finishing yang dapat disesuaikan saat konsultasi.",
+      "focus": "Glow & refresh",
+      "steps": ["Konsultasi singkat", "Pembersihan dan ritual facial", "Masker pilihan dan finishing"]
+    },
+    {
+      "id": "hydra-skin-infusion",
+      "name": "Hydra Skin Infusion",
+      "category": "Ritual hidrasi",
+      "durationMinutes": 60,
+      "price": 325000,
+      "description": "Sesi perawatan dengan fokus pada rasa nyaman dan hidrasi kulit.",
+      "focus": "Hydration ritual",
+      "steps": ["Konsultasi preferensi", "Ritual hidrasi", "Masker dingin dan finishing"]
+    },
+    {
+      "id": "deep-cleansing-facial",
+      "name": "Deep Cleansing Facial",
+      "category": "Perawatan wajah",
+      "durationMinutes": 50,
+      "price": 275000,
+      "description": "Pilihan sesi pembersihan wajah dengan langkah yang dijelaskan sebelum dimulai.",
+      "focus": "Clean & calm",
+      "steps": ["Konsultasi singkat", "Pembersihan bertahap", "Finishing ringan"]
+    },
+    {
+      "id": "calm-skin-ritual",
+      "name": "Calm Skin Ritual",
+      "category": "Ritual menenangkan",
+      "durationMinutes": 70,
+      "price": 345000,
+      "description": "Waktu perawatan yang tenang dengan pilihan produk dibahas bersama terapis.",
+      "focus": "Slow & soothing",
+      "steps": ["Diskusi kenyamanan dan preferensi", "Ritual lembut pilihan", "Waktu relaks dan finishing"]
+    },
+    {
+      "id": "skin-consultation",
+      "name": "Skin Chat",
+      "category": "Konsultasi non-diagnostik",
+      "durationMinutes": 25,
+      "price": 100000,
+      "description": "Sesi tanya-jawab untuk mengenal preferensi layanan sebelum memilih ritual.",
+      "focus": "Kenali pilihanmu",
+      "steps": ["Sampaikan preferensi", "Diskusikan pilihan layanan salon", "Pilih langkah selanjutnya bersama terapis"]
+    }
+  ],
+  "serviceFinder": [
+    {
+      "id": "glow",
+      "label": "Ingin tampilan terasa segar",
+      "description": "Aku ingin sesi perawatan wajah dan finishing yang ringan.",
+      "serviceId": "facial-glow-renewal"
+    },
+    {
+      "id": "hydration",
+      "label": "Mencari ritual hidrasi",
+      "description": "Aku ingin sesi yang berfokus pada rasa nyaman dan hidrasi.",
+      "serviceId": "hydra-skin-infusion"
+    },
+    {
+      "id": "relax",
+      "label": "Butuh waktu untuk relaks",
+      "description": "Aku ingin memilih sesi perawatan yang tenang dan santai.",
+      "serviceId": "calm-skin-ritual"
+    }
+  ],
+  "sampleTimeSlots": ["09:30", "11:00", "13:30", "15:00", "16:30"],
+  "sampleTherapists": ["Ayu (contoh)", "Dina (contoh)", "Rani (contoh)"]
+}

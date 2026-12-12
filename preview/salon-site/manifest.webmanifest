@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "RupaGlow Studio · Perawatan & Reservasi",
+  "short_name": "RupaGlow Studio",
+  "description": "Website salon mandiri untuk melihat layanan dan membuat reservasi.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8f7f2",
+  "theme_color": "#325b49",
+  "icons": [
+    {
+      "src": "./site-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
