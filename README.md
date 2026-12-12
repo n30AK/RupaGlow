@@ -74,7 +74,7 @@ node .\scripts\build-salon-site.mjs --config .\preview\salon-site\site-config.js
 
 Fondasi database tenant dan permintaan reservasi yang terisolasi per salon sudah ditambahkan di migration, tetapi masih di branch pengembangan dan belum diterapkan atau dihubungkan ke situs. Permintaan (jika kelak diaktifkan) berstatus `pending_confirmation`, tidak menahan slot, dan tidak mengirim notifikasi; demo ini tetap tidak menyimpan atau mengirim formulir.
 
-Sebelum siap komersial masih diperlukan integrasi booking end-to-end, proteksi spam/rate limit, notifikasi dan alur konfirmasi, kebijakan privasi/retensi data, keputusan dan konfigurasi domain atau subdomain tiap salon, serta paket langganan dan penagihannya.
+Sebelum siap komersial masih diperlukan integrasi booking end-to-end, proteksi spam/rate limit, notifikasi dan alur konfirmasi, kebijakan privasi/retensi data, keputusan dan konfigurasi domain atau subdomain tiap salon, serta paket langganan dan penagihannya. Rekomendasi rollout dan blocker tercatat di [`docs/commercial-readiness.md`](docs/commercial-readiness.md).
 
 ## Validasi lokal
 
