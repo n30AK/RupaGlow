@@ -67,7 +67,7 @@ Test-Path .\scripts\build-salon-site.mjs
 npm run build:salon-demo
 ```
 
-`heroImage` dapat berupa URL HTTPS publik atau path `./...` relatif ke folder file konfigurasi; aset gambar lokal itu ikut disalin ke bundle. Builder hanya menerima field yang aman untuk publik dan saat ini menolak konfigurasi live karena backend reservasi belum tersedia.
+`heroImage` dapat berupa URL HTTPS publik atau path `./...` relatif ke folder file konfigurasi; aset gambar lokal itu ikut disalin ke bundle. Judul dan metadata berbagi halaman juga diberi brand salon saat build, sebelum JavaScript berjalan. Builder hanya menerima field yang aman untuk publik dan saat ini menolak konfigurasi live karena backend reservasi belum tersedia.
 
 Untuk produksi, setiap pelanggan salon memerlukan konfigurasi/brand dan domain atau subdomain sendiri, serta backend reservasi yang memisahkan data tenant. Itu belum diaktifkan oleh demo ini.
 

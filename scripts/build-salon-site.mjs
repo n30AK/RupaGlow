@@ -165,6 +165,67 @@ function iconFor(config) {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="${color}"/><text x="256" y="330" text-anchor="middle" fill="#f7f5ed" font-family="Georgia,serif" font-size="218" font-weight="700">${mark}</text><circle cx="414" cy="106" r="20" fill="#c58e81"/></svg>\n`;
 }
 
+function escapeHtml(value) {
+  return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+function setElementTextById(html, id, value) {
+  const pattern = new RegExp(`(<([a-z][a-z0-9:-]*)\\b(?=[^>]*\\bid="${id}")[^>]*>)[\\s\\S]*?(</\\2\\s*>)`, 'i');
+  if (!pattern.test(html)) throw new Error(`Template element #${id} was not found.`);
+  return html.replace(pattern, (_match, openingTag, _tagName, closingTag) => `${openingTag}${escapeHtml(value)}${closingTag}`);
+}
+
+function setElementTextByClass(html, className, value) {
+  const pattern = new RegExp(`(<span\\b(?=[^>]*\\bclass="[^"]*\\b${className}\\b[^"]*")[^>]*>)[\\s\\S]*?(</span\\s*>)`, 'gi');
+  let replacements = 0;
+  const result = html.replace(pattern, (_match, openingTag, closingTag) => {
+    replacements += 1;
+    return `${openingTag}${escapeHtml(value)}${closingTag}`;
+  });
+  if (!replacements) throw new Error(`Template class .${className} was not found.`);
+  return result;
+}
+
+function setTagAttribute(html, tagPattern, attribute, value) {
+  const match = tagPattern.exec(html);
+  if (!match) throw new Error(`Template tag for attribute ${attribute} was not found.`);
+  const attributePattern = new RegExp(`(\\b${attribute}=")[^"]*(")`, 'i');
+  if (!attributePattern.test(match[0])) throw new Error(`Template attribute ${attribute} was not found.`);
+  const updatedTag = match[0].replace(attributePattern, (_attributeMatch, opening, closing) => `${opening}${escapeHtml(value)}${closing}`);
+  return `${html.slice(0, match.index)}${updatedTag}${html.slice(match.index + match[0].length)}`;
+}
+
+function staticHtmlFor(config, html) {
+  const brandName = config.brandName;
+  const pageTitle = `${brandName} · Perawatan & Reservasi`;
+  const pageDescription = `Jelajahi layanan, coba simulasi pilihan, dan lihat contoh alur reservasi ${brandName}.`;
+  const heroImage = config.heroImage || './images/studio-hero.jpg';
+  const heroImageAlt = config.heroImageAlt || `Ruang perawatan ${brandName}`;
+  let output = html.replace(/<title\b[^>]*>[\s\S]*?<\/title>/i, `<title>${escapeHtml(pageTitle)}</title>`);
+  output = setElementTextById(output, 'brand-name', brandName);
+  output = setElementTextById(output, 'footer-brand-name', brandName);
+  output = setElementTextById(output, 'footer-brand-copy', brandName);
+  output = setElementTextById(output, 'brand-descriptor', config.brandDescriptor || 'BEAUTY STUDIO');
+  output = setElementTextById(output, 'hero-title', config.heroTitle || 'Waktunya merawat diri dengan caramu.');
+  output = setElementTextById(output, 'hero-copy', config.heroCopy || 'Jelajahi layanan dan pilih waktu yang nyaman untukmu.');
+  output = setElementTextById(output, 'location-label', config.locationLabel || 'Lokasi salon dapat diatur pemilik studio');
+  output = setElementTextById(output, 'business-hours', config.businessHours || 'Jam operasional dapat disesuaikan');
+  output = setElementTextById(output, 'footer-tagline', config.tagline || 'Ritual perawatan yang terasa personal.');
+  output = setElementTextByClass(output, 'brand-mark', (config.brandMark || brandName.slice(0, 2)).slice(0, 2));
+  output = setTagAttribute(output, /<a\b(?=[^>]*\bclass="brand")\b[^>]*>/i, 'aria-label', `${brandName}, beranda`);
+  output = setTagAttribute(output, /<meta\b(?=[^>]*\bname="description")[^>]*>/i, 'content', pageDescription);
+  output = setTagAttribute(output, /<meta\b(?=[^>]*\bproperty="og:title")[^>]*>/i, 'content', pageTitle);
+  output = setTagAttribute(output, /<meta\b(?=[^>]*\bproperty="og:description")[^>]*>/i, 'content', pageDescription);
+  output = setTagAttribute(output, /<meta\b(?=[^>]*\bproperty="og:image")[^>]*>/i, 'content', heroImage);
+  output = setTagAttribute(output, /<meta\b(?=[^>]*\bname="theme-color")[^>]*>/i, 'content', config.theme?.paper || '#f7f5f0');
+  output = setTagAttribute(output, /<link\b(?=[^>]*\brel="preload")(?=[^>]*\bas="image")[^>]*>/i, 'href', heroImage);
+  output = setTagAttribute(output, /<img\b(?=[^>]*\bclass="hero-image")[^>]*>/i, 'src', heroImage);
+  output = setTagAttribute(output, /<img\b(?=[^>]*\bclass="hero-image")[^>]*>/i, 'alt', heroImageAlt);
+  return output;
+}
+
 async function pathExists(path) {
   try {
     await stat(path);
@@ -241,6 +302,9 @@ export async function buildSalonSite({ configPath, outputPath, force = false } =
   try {
     await cp(templateRoot, temporary, { recursive: true, errorOnExist: true, force: false });
     await copyLocalHeroImage(configFile, config, temporary);
+    const htmlPath = resolve(temporary, 'index.html');
+    const html = staticHtmlFor(config, await readFile(htmlPath, 'utf8'));
+    await writeFile(htmlPath, html);
     await writeFile(resolve(temporary, 'site-config.json'), `${JSON.stringify(config, null, 2)}\n`);
     const manifestPath = resolve(temporary, 'manifest.webmanifest');
     const manifest = manifestFor(config, JSON.parse(await readFile(manifestPath, 'utf8')));

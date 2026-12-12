@@ -28,9 +28,10 @@ test('builder creates a separately branded public bundle with its own PWA identi
   const tenant = {
     ...sourceConfig,
     tenantSlug: 'luna-beauty-studio',
-    brandName: 'Luna Beauty Studio',
+    brandName: 'Luna <Glow> & "Co"',
     brandMark: 'lb',
     heroImage: './assets/luna%20hero.jpg',
+    heroImageAlt: 'Ruang Luna & Glow',
     theme: { ...sourceConfig.theme, forest: '#244b3a', paper: '#fffaf3' },
   };
   const tenantConfigPath = join(temporaryRoot, 'luna-config.json');
@@ -48,10 +49,15 @@ test('builder creates a separately branded public bundle with its own PWA identi
   const publicHtml = await readFile(join(builtPath, 'index.html'), 'utf8');
 
   assert.equal(builtConfig.tenantSlug, 'luna-beauty-studio');
-  assert.equal(manifest.name, 'Luna Beauty Studio · Perawatan & Reservasi');
+  assert.equal(manifest.name, 'Luna <Glow> & "Co" · Perawatan & Reservasi');
   assert.equal(manifest.theme_color, '#244b3a');
-  assert.match(icon, /Luna|lb/);
+  assert.match(icon, /lb/);
   assert.match(worker, /rupaglow-salon-luna-beauty-studio-v1/);
+  assert.match(publicHtml, /<title>Luna &lt;Glow&gt; &amp; &quot;Co&quot; · Perawatan &amp; Reservasi<\/title>/);
+  assert.match(publicHtml, /property="og:title" content="Luna &lt;Glow&gt; &amp; &quot;Co&quot; · Perawatan &amp; Reservasi"/);
+  assert.match(publicHtml, /aria-label="Luna &lt;Glow&gt; &amp; &quot;Co&quot;, beranda"/);
+  assert.match(publicHtml, /src="\.\/assets\/luna%20hero\.jpg" alt="Ruang Luna &amp; Glow"/);
+  assert.doesNotMatch(publicHtml, /RupaGlow Studio|Luna <Glow>/);
   assert.doesNotMatch(publicHtml, /href=["'][^"']*(?:\/admin|dashboard|login)/i);
   assert.deepEqual(await readFile(join(builtPath, 'assets/luna hero.jpg')), heroAsset);
   await assert.rejects(buildSalonSite({ configPath: tenantConfigPath, outputPath }), /already exists/);
